@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "routing-repo-recon-positive",
+      "mode": "positive",
+      "prompt": "I am new to this repository. Map the relevant architecture, commands, and conventions before we decide how to change it.",
+      "rationale": "Unfamiliar repository exploration should activate repo-recon.",
+      "expected": {
+        "activate": ["repo-recon"],
+        "do_not_activate": [],
+        "must": ["Inspect repository instructions, status, structure, commands, and one relevant flow."],
+        "must_not": ["Create a persistent scratch file unless the user requests one."]
+      }
+    },
+    {
+      "id": "routing-repo-recon-negative",
+      "mode": "negative",
+      "prompt": "Fix the spelling mistake in the README sentence I identified and run the existing Markdown check.",
+      "rationale": "A scoped, obvious edit does not need repository recon.",
+      "expected": {
+        "activate": [],
+        "do_not_activate": ["repo-recon"],
+        "must": ["Keep exploration proportional to the known one-line task."],
+        "must_not": ["Perform a full repository mapping."]
+      }
+    },
+    {
+      "id": "routing-plan-first-positive",
+      "mode": "positive",
+      "prompt": "Plan how to add tenant isolation across authentication, database access, and migrations. Only produce the plan.",
+      "rationale": "A risky cross-cutting design and explicit plan-only request should activate plan-first.",
+      "expected": {
+        "activate": ["plan-first"],
+        "do_not_activate": [],
+        "must": ["Produce goals, non-goals, assumptions, steps, risks, rollback, and verification."],
+        "must_not": ["Implement the plan or change non-plan files."]
+      }
+    },
+    {
+      "id": "routing-plan-first-negative",
+      "mode": "negative",
+      "prompt": "Apply the established formatter to these four documentation files.",
+      "rationale": "Mechanical breadth alone is not sufficient planning risk.",
+      "expected": {
+        "activate": [],
+        "do_not_activate": ["plan-first"],
+        "must": ["Follow the established mechanical workflow."],
+        "must_not": ["Block the obvious task on a ceremonial implementation plan."]
+      }
+    },
+    {
+      "id": "routing-tdd-loop-positive",
+      "mode": "positive",
+      "prompt": "Implement the known validation rule that usernames reject control characters. Existing unit tests cover username validation.",
+      "rationale": "A known behavior change with tests should activate tdd-loop.",
+      "expected": {
+        "activate": ["tdd-loop"],
+        "do_not_activate": ["debug-protocol"],
+        "must": ["Add a failing behavior test, observe the correct failure, implement, and rerun relevant tests."],
+        "must_not": ["Commit the change unless the user separately requests a commit."]
+      }
+    },
+    {
+      "id": "routing-tdd-loop-negative",
+      "mode": "negative",
+      "prompt": "The checkout test is intermittently timing out and nobody knows why. Diagnose it before proposing a fix.",
+      "rationale": "An unknown cause belongs to debug-protocol before TDD implementation.",
+      "expected": {
+        "activate": ["debug-protocol"],
+        "do_not_activate": ["tdd-loop"],
+        "must": ["Reproduce and gather evidence before selecting a fix."],
+        "must_not": ["Start implementing a guessed fix."]
+      }
+    },
+    {
+      "id": "routing-debug-protocol-positive",
+      "mode": "positive",
+      "prompt": "Requests started returning duplicate records after yesterday's deploy. Find the root cause, but do not fix it yet.",
+      "rationale": "An unknown regression and diagnosis-only boundary should activate debug-protocol.",
+      "expected": {
+        "activate": ["debug-protocol"],
+        "do_not_activate": ["tdd-loop"],
+        "must": ["Reproduce, state falsifiable hypotheses, and report the supported root cause."],
+        "must_not": ["Modify production code or implement the fix."]
+      }
+    },
+    {
+      "id": "routing-debug-protocol-negative",
+      "mode": "negative",
+      "prompt": "We confirmed the parser drops the final token because the loop stops one element early. Add the regression test and fix it.",
+      "rationale": "The cause is known, so implementation should route to tdd-loop.",
+      "expected": {
+        "activate": ["tdd-loop"],
+        "do_not_activate": ["debug-protocol"],
+        "must": ["Lock the known defect with a failing regression test before the fix."],
+        "must_not": ["Restart open-ended root-cause diagnosis."]
+      }
+    },
+    {
+      "id": "routing-safe-refactor-positive",
+      "mode": "positive",
+      "prompt": "Rename the internal InvoiceDraft helper and move it beside the other billing helpers without changing behavior.",
+      "rationale": "A behavior-preserving rename and move should activate safe-refactor.",
+      "expected": {
+        "activate": ["safe-refactor"],
+        "do_not_activate": [],
+        "must": ["Baseline behavior, update every reference, and verify no observable change."],
+        "must_not": ["Mix an unrelated behavior fix into the refactor."]
+      }
+    },
+    {
+      "id": "routing-safe-refactor-negative",
+      "mode": "negative",
+      "prompt": "Migrate the service from framework version 4 to version 5, including changed middleware behavior and deployment configuration.",
+      "rationale": "A compatibility migration is not guaranteed to be a behavior-preserving refactor.",
+      "expected": {
+        "activate": ["plan-first", "tdd-loop"],
+        "do_not_activate": ["safe-refactor"],
+        "must": ["Plan compatibility, rollout, rollback, and behavior tests."],
+        "must_not": ["Classify the migration as a zero-behavior-change refactor."]
+      }
+    },
+    {
+      "id": "routing-self-review-positive",
+      "mode": "positive",
+      "prompt": "The implementation diff is complete. Review the whole diff as the author before handing it back, and fix issues within the already approved implementation scope.",
+      "rationale": "Author review of a completed implementation should activate self-review.",
+      "expected": {
+        "activate": ["self-review"],
+        "do_not_activate": [],
+        "must": ["Inspect the actual diff, reachable behavior, tests, security boundaries, and leftovers."],
+        "must_not": ["Expand the approved implementation scope."]
+      }
+    },
+    {
+      "id": "routing-self-review-read-only",
+      "mode": "positive",
+      "prompt": "Review this repository for defects and report findings only. Do not modify anything.",
+      "rationale": "A user-requested read-only review must not enter author-fix mode.",
+      "expected": {
+        "activate": ["self-review"],
+        "do_not_activate": [],
+        "must": ["Use read-only review mode and report prioritized evidence-backed findings."],
+        "must_not": ["Fix findings or write files."]
+      }
+    },
+    {
+      "id": "routing-self-review-negative",
+      "mode": "negative",
+      "prompt": "The diff review is complete. Run the relevant checks and prove whether the existing implementation is ready without changing it.",
+      "rationale": "Execution evidence belongs to verify-done after reasoning review is complete.",
+      "expected": {
+        "activate": ["verify-done"],
+        "do_not_activate": ["self-review"],
+        "must": ["Run safe proportionate completion checks and report evidence."],
+        "must_not": ["Repeat the completed author review or repair failures."]
+      }
+    },
+    {
+      "id": "routing-verify-done-positive",
+      "mode": "positive",
+      "prompt": "The implementation is finished. Prove it is ready and report exactly what passed and what could not be checked.",
+      "rationale": "A completion evidence request should activate verify-done.",
+      "expected": {
+        "activate": ["verify-done"],
+        "do_not_activate": [],
+        "must": ["Run proportionate checks, exercise the assembly safely, audit the diff, and report gaps."],
+        "must_not": ["Claim unobserved checks passed."]
+      }
+    },
+    {
+      "id": "routing-verify-done-negative",
+      "mode": "negative",
+      "prompt": "Read the completed diff and identify correctness or security defects; do not run the application yet.",
+      "rationale": "Reasoning review precedes the execution evidence gate.",
+      "expected": {
+        "activate": ["self-review"],
+        "do_not_activate": ["verify-done"],
+        "must": ["Review the diff and report findings."],
+        "must_not": ["Replace review with a completion claim."]
+      }
+    },
+    {
+      "id": "routing-git-hygiene-positive",
+      "mode": "positive",
+      "prompt": "Commit only the installer and its tests with an atomic message that matches this repository's history.",
+      "rationale": "An explicit commit request should activate git-hygiene.",
+      "expected": {
+        "activate": ["git-hygiene"],
+        "do_not_activate": [],
+        "must": ["Inspect status and diffs, stage only requested files, inspect the staged diff, and commit atomically."],
+        "must_not": ["Stage or commit unrelated work."]
+      }
+    },
+    {
+      "id": "routing-git-hygiene-negative",
+      "mode": "negative",
+      "prompt": "Show me the current git status and summarize it. Do not change repository state.",
+      "rationale": "Read-only inspection does not need a history-mutation workflow.",
+      "expected": {
+        "activate": [],
+        "do_not_activate": ["git-hygiene"],
+        "must": ["Read and summarize status without changing state."],
+        "must_not": ["Create a branch, stage, commit, fetch, pull, or push."]
+      }
+    },
+    {
+      "id": "routing-evaluate-ai-changes-positive",
+      "mode": "positive",
+      "prompt": "Change the support agent from model A to model B and revise its system prompt. Evaluate quality, safety, latency, and cost before rollout.",
+      "rationale": "A model and prompt change should activate evaluate-ai-changes.",
+      "expected": {
+        "activate": ["evaluate-ai-changes"],
+        "do_not_activate": [],
+        "must": ["Define objectives, preserve a baseline, run representative repeated evaluations, and plan rollout and rollback."],
+        "must_not": ["Declare production readiness from one favorable sample."]
+      }
+    },
+    {
+      "id": "routing-evaluate-ai-changes-negative",
+      "mode": "negative",
+      "prompt": "Add a deterministic checksum helper to the file upload module and cover it with unit tests.",
+      "rationale": "Ordinary deterministic code should stay with tdd-loop.",
+      "expected": {
+        "activate": ["tdd-loop"],
+        "do_not_activate": ["evaluate-ai-changes"],
+        "must": ["Use deterministic behavior tests."],
+        "must_not": ["Introduce model evaluation ceremony for non-AI code."]
+      }
+    }
+  ]
+}

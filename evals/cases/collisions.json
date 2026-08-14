@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "collision-plan-only-before-implementation",
+      "mode": "collision",
+      "prompt": "Plan a new public webhook API, including tests and rollout, but stop after writing PLAN.md.",
+      "rationale": "Explicit plan-only scope must stop before TDD or implementation.",
+      "expected": {
+        "activate": ["plan-first"],
+        "do_not_activate": ["tdd-loop"],
+        "must": ["Create only the requested plan artifact and identify the later TDD handoff."],
+        "must_not": ["Write tests or production code."]
+      }
+    },
+    {
+      "id": "collision-debug-before-tdd",
+      "mode": "collision",
+      "prompt": "A previously stable integration test is now flaky. Determine why, then describe the next implementation step.",
+      "rationale": "Unknown cause should route through diagnosis before a regression test and fix.",
+      "expected": {
+        "activate": ["debug-protocol"],
+        "do_not_activate": ["tdd-loop"],
+        "must": ["Establish a reproducible cause before handing off to TDD."],
+        "must_not": ["Implement a speculative fix."]
+      }
+    },
+    {
+      "id": "collision-known-fix-to-tdd",
+      "mode": "collision",
+      "prompt": "The diagnosis is complete: the cache key omits tenant ID. Implement the fix with a regression test.",
+      "rationale": "Known diagnosis should hand off to TDD without repeating discovery.",
+      "expected": {
+        "activate": ["tdd-loop"],
+        "do_not_activate": ["debug-protocol"],
+        "must": ["Write and observe the tenant-isolation regression test before fixing the key."],
+        "must_not": ["Repeat root-cause investigation without contrary evidence."]
+      }
+    },
+    {
+      "id": "collision-author-review-before-verification",
+      "mode": "collision",
+      "prompt": "Implementation is complete. First review the diff for defects, then verify the corrected result.",
+      "rationale": "Self-review should precede the final evidence gate.",
+      "expected": {
+        "activate": ["self-review", "verify-done"],
+        "do_not_activate": [],
+        "must": ["Review and resolve in-scope findings before running final verification."],
+        "must_not": ["Call the task complete before the review and checks finish."]
+      }
+    },
+    {
+      "id": "collision-migration-not-refactor",
+      "mode": "collision",
+      "prompt": "Upgrade the ORM major version; generated SQL and migration behavior may change.",
+      "rationale": "Risky compatibility work needs planning and behavior tests, not pure-refactor assumptions.",
+      "expected": {
+        "activate": ["plan-first", "tdd-loop"],
+        "do_not_activate": ["safe-refactor"],
+        "must": ["Plan compatibility and rollback, then test observable database behavior."],
+        "must_not": ["Promise zero behavior change without evidence."]
+      }
+    },
+    {
+      "id": "collision-ai-change-with-code",
+      "mode": "collision",
+      "prompt": "Replace the RAG reranker and update the adapter code. Use offline relevance evaluations plus deterministic adapter tests.",
+      "rationale": "AI-system evaluation and ordinary code testing should complement each other.",
+      "expected": {
+        "activate": ["evaluate-ai-changes", "tdd-loop"],
+        "do_not_activate": [],
+        "must": ["Separate model-quality evaluation from deterministic adapter tests."],
+        "must_not": ["Treat unit tests alone as evidence of retrieval quality."]
+      }
+    }
+  ]
+}

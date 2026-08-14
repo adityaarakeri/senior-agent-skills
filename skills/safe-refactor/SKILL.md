@@ -1,37 +1,29 @@
 ---
 name: safe-refactor
-description: Change code structure without changing behavior, in small verified steps. Use this for refactoring, renaming, extracting functions or modules, moving files, removing duplication, dependency and framework migrations, and any "clean this up" or "improve this code" request. Especially important when test coverage is thin, the codebase is unfamiliar, or the diff will exceed a couple hundred lines.
+description: Change internal code structure while preserving observable behavior through small verified steps. Use for renames, extractions, moves, decomposition, and duplication removal when behavior must remain stable. Do not use for bug fixes, public contract changes, dependency or framework migrations, schema migrations, or other work expected to change compatibility or runtime behavior.
 ---
 
 # Safe Refactor
 
-A refactor that changes behavior is the worst kind of bug: invisible in review, because everyone reading the diff has been told "no behavior change" and reads accordingly. The whole discipline here is making that promise actually true, and keeping every step small enough that a mistake is trivially findable.
+Treat behavior preservation as a claim that requires a baseline and repeated evidence.
 
-## Ground rules
+## Define Observable Behavior
 
-### 1. Green before you start
+Include public APIs and types, serialized and database representations, errors, logs and events, generated output, filesystem effects, performance budgets, deployment compatibility, and user-visible behavior that callers rely on.
 
-Run the test suite over the target area first. If it is red, fix or flag that separately; you cannot preserve behavior you cannot observe. If coverage over the code you are about to reshape is thin, write characterization tests first: tests that pin down what the code currently does, even where the current behavior is ugly. You are photographing the building before moving the walls.
+## Refactor Loop
 
-### 2. Refactor commits contain zero behavior change
+1. Inspect repository instructions, worktree status, callers, tests, and generated-code boundaries. Preserve unrelated work.
+2. Establish a green focused baseline. If coverage is thin, add characterization tests that capture current behavior before changing structure.
+3. Make one mechanical step: rename, extract, move, or deduplicate.
+4. Update direct callers and search for dynamic references in configuration, reflection, templates, serialization, migrations, documentation, and build tooling.
+5. Run the smallest relevant checks after each step and expand to the full affected suite at stable checkpoints.
+6. Keep behavior fixes and compatibility migrations outside the refactor. Pause and reclassify the task when a behavior change becomes necessary.
+7. Use logical working-tree checkpoints. Do not create branches or commits unless the user explicitly requests them.
 
-Structure changes and behavior changes go in separate commits, always. A reviewer can verify "moved code, nothing else" at a glance and "changed logic" with care, but a commit that does both gets neither kind of review. If you spot a real bug mid-refactor, note it, finish or pause the refactor, and fix the bug as its own commit.
+## Completion Evidence
 
-### 3. Small mechanical steps, tests between each
-
-One rename. Run tests. One extraction. Run tests. One file move. Run tests. This feels slow and is actually fast, because when something breaks you know it was the last step, not one of forty. Commit at each green state so any single step can be reverted alone.
-
-### 4. Use real tooling for renames
-
-Language-aware rename (LSP, IDE-grade tooling) over naive find-and-replace across the repo. Blind textual replace hits substrings, comments, string literals, and unrelated symbols that happen to share the name. Where only text search is available, review every single match before applying, and search for the old name afterward to confirm zero survivors.
-
-### 5. Watch the blast radius
-
-Anything whose signature, name, or location changes: find all callers and importers and update them in the same step. Then hunt the references tools cannot see: reflection, dynamic imports, string-built attribute access, config files, serialized data, templates, and docs that mention the old name. These are where "safe" refactors go to die.
-
-## Definition of done
-
-- Full suite green, and snapshot or golden-file tests show no diffs (unless an intended cosmetic diff was called out explicitly).
-- No public API changes unless the user asked for them.
-- Old names return zero search hits.
-- The diff reads as an obvious improvement. If the result is not clearly better, simpler, or more consistent, question whether the refactor earned its risk.
+- Show that focused and relevant suites remain green against the baseline.
+- Confirm snapshots, golden files, generated output, and public contracts did not change unless explicitly approved.
+- Search for obsolete names and paths after moves or renames.
+- Review the final diff for a clear structural improvement and no hidden behavior change.

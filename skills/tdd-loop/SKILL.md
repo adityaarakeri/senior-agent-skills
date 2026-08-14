@@ -1,35 +1,32 @@
 ---
 name: tdd-loop
-description: Drive implementation with a strict red-green-refactor test loop. Use this when implementing a new feature, changing behavior, or fixing a bug in any codebase that has automated tests or should have them, especially when the user says "add", "implement", "build", "fix", or "make it do X". Also use it to lock a bug fix in place with a regression test before touching the production code.
+description: Implement a known feature, behavior change, or diagnosed bug with a red-green-refactor loop. Use when the user asks to add, build, implement, or fix behavior and automated tests exist or should exist. For an unknown failure cause use debug-protocol first; for model, prompt, RAG, or agent quality use evaluate-ai-changes alongside deterministic tests.
 ---
 
 # TDD Loop
 
-For an agent, a failing test is the one spec that cannot be argued with. Code that "looks correct" is a hypothesis; a green test that was red five minutes ago is evidence. The loop exists to stop "looks done" from quietly replacing "is done".
+Use a failing behavior test as the executable specification.
 
-## The loop
+## Preserve Scope and State
 
-1. **Write the smallest failing test** that captures the next slice of the requirement. For a bug: write the test that reproduces it. One behavior per test.
-2. **Run it and watch it fail for the right reason.** The failure must be the assertion you wrote, not an import error, a typo, or a missing fixture. If the test passes immediately, stop: either the behavior already exists or your test is not testing what you think it is. Both are worth knowing before you write code.
-3. **Write the minimum code to make it pass.** Resist building the general solution for requirements that do not exist yet. Minimum code keeps the diff reviewable and the design honest.
-4. **Run the test, then the surrounding suite.** Your new green means nothing if you turned three neighbors red.
-5. **Refactor while everything is green,** then commit. Small green commits are your save points.
-6. Repeat until the requirement is covered.
+- Inspect existing tests, commands, conventions, and worktree state before editing.
+- Preserve unrelated changes. Do not create branches, stage, commit, sync remotes, or push unless the user explicitly requests that git workflow.
+- If no test framework exists, prefer an existing dependency-free mechanism. Ask before adding a new framework or dependency.
 
-## Anti-cheating rules
+## Red-Green-Refactor
 
-These are where agents most often go wrong, so hold the line:
+1. **Red:** Write the smallest test that demonstrates one missing behavior. For a diagnosed bug, preserve the reproduction as a regression test.
+2. **Observe:** Run the test and confirm it fails for the intended assertion, not setup, import, fixture, or environment noise. If it passes, determine whether the behavior already exists or the test is ineffective.
+3. **Green:** Implement the minimum production change that satisfies the behavior.
+4. **Expand:** Run the focused test, adjacent tests, and the relevant suite. Add contract or integration coverage when behavior crosses a process, network, database, filesystem, or public API boundary.
+5. **Refactor:** Improve structure while all tests remain green. Use logical working-tree checkpoints; commit only when separately authorized.
+6. Repeat for the next independently verifiable behavior.
 
-- Never weaken, delete, or comment out an assertion to get to green. If the assertion is wrong, say so explicitly and fix the test as its own visible step, not as a silent casualty of the implementation.
-- Never mock the unit under test. Mock its expensive collaborators (network, clock, database) if needed; the thing being tested must actually run.
-- Never mark a failing test as skipped "to come back later". Later does not come.
-- Do not write tests that assert the implementation (called X with Y) when you can assert the behavior (returns Z, state became W). Behavior tests survive refactors; implementation tests punish them.
-- If a test is painful to write, treat that as design feedback about the code, not as a reason to skip the test.
+## Protect Test Integrity
 
-## Fit the house style
-
-Before writing the first test, look at how this project already tests: framework, file naming, directory placement, fixture patterns, assertion style. Match it exactly. A pytest-style test dropped into a unittest codebase is a review comment waiting to happen. If the project has no tests at all, propose the lightest standard tool for the language and confirm before introducing it.
-
-## Bug fixes specifically
-
-Reproduction test first, always. Confirm it fails on current code, then fix, then confirm it passes. A fix without a red-then-green regression test is a fix you cannot prove, and the bug's favorite move is coming back in six months wearing a different stack trace.
+- Do not weaken, delete, skip, or broadly mock an assertion to manufacture green.
+- Mock expensive collaborators, not the unit or behavior under test.
+- Prefer observable outcomes over implementation-call assertions.
+- Add characterization tests before changing poorly understood legacy behavior.
+- Control time, randomness, concurrency, and external services where possible. For inherently stochastic AI behavior, use repeated evaluations through `evaluate-ai-changes` rather than pretending one unit test proves quality.
+- Treat a painful test as design feedback, not permission to skip coverage.
