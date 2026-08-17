@@ -6,15 +6,15 @@
 ██░▀▀▀░█▄▄▄█▄██▄█▄▄▄██▄▄██▄█▄▄███░██░█▄▄▄▄█▄▄▄█▄██▄██▄█████░▀▀▀░█▄█▄█▄▄▄█▄▄█▄▄█▄▄▄
 </pre>
 
-![Nine playbooks](https://img.shields.io/badge/PLAYBOOKS-9-1f6feb?style=for-the-badge)
+![Ten playbooks](https://img.shields.io/badge/PLAYBOOKS-10-1f6feb?style=for-the-badge)
 ![Agent Skills](https://img.shields.io/badge/FORMAT-SKILL.md-238636?style=for-the-badge)
 ![No dependencies](https://img.shields.io/badge/DEPENDENCIES-NONE-d29922?style=for-the-badge)
 
-[Quick start](#quick-start) | [The nine skills](#the-nine-skills) | [Repo layout](#repo-layout) | [Tuning](#tuning-for-your-team) | [Contributing](#contributing) | [Limitations](#honest-limitations)
+[Quick start](#quick-start) | [The ten skills](#the-ten-skills) | [Repo layout](#repo-layout) | [Tuning](#tuning-for-your-team) | [Contributing](#contributing) | [Limitations](#honest-limitations)
 
 </div>
 
-Nine portable playbooks that make a coding agent behave like a careful senior engineer instead of an enthusiastic intern. They cover the whole loop: understand the repo, plan risky work, build test-first, debug scientifically, refactor safely, evaluate AI-system changes, review the diff, prove completion, and keep git history clean.
+Ten portable playbooks that make a coding agent behave like a careful senior engineer instead of an enthusiastic intern. They cover the whole loop: understand the repo, plan risky work, build test-first, debug scientifically, refactor safely, audit for dead code, review the diff, prove completion, and keep git history clean.
 
 Each one is a plain `SKILL.md` file following the Agent Skills open standard, so the same folder works in Claude Code, Codex CLI, Google Antigravity, OpenCode, GitHub Copilot, Cursor, and anything else that reads the format. Tools reading the `~/.agents/skills/` interop path (Amp, Cline, and a growing list) are covered automatically. For the rare harness that only reads `AGENTS.md`, there's a drop-in index that gets you the same behavior manually.
 
@@ -67,11 +67,11 @@ Project installs target `.claude/skills/`, `.codex/skills/`, `.agents/skills/`, 
 
 Think of a restaurant. The menu is short: dish names and one-line descriptions. The recipe book in the kitchen is enormous, but the cook only opens the page for the dish that actually got ordered.
 
-Skills work the same way. The agent always carries the menu (each skill's name and description, roughly a hundred tokens apiece). Only when a task matches does it load the full playbook into context. Stuff all nine playbooks into AGENTS.md instead and you pay for every word on every single prompt, and past a certain wall-of-text size the agent starts skimming anyway. The loading trick has a name, progressive disclosure, and it's the main reason the format scales past three or four skills.
+Skills work the same way. The agent always carries the menu (each skill's name and description, roughly a hundred tokens apiece). Only when a task matches does it load the full playbook into context. Stuff all ten playbooks into AGENTS.md instead and you pay for every word on every single prompt, and past a certain wall-of-text size the agent starts skimming anyway. The loading trick has a name, progressive disclosure, and it's the main reason the format scales past three or four skills.
 
 ---
 
-## The nine skills
+## The ten skills
 
 | Skill | Fires when | The rule it enforces |
 |:---|:---|:---|
@@ -81,13 +81,14 @@ Skills work the same way. The agent always carries the menu (each skill's name a
 | [`debug-protocol`](skills/debug-protocol/SKILL.md) | something's broken, cause unknown | reproduce first, one hypothesis at a time |
 | [evaluate-ai-changes](skills/evaluate-ai-changes/SKILL.md) | prompts, models, RAG, tools, or agent behavior change | evaluate quality, safety, latency, and cost |
 | [`safe-refactor`](skills/safe-refactor/SKILL.md) | restructuring without behavior change | small steps, tests between each |
+| [`dead-code-audit`](skills/dead-code-audit/SKILL.md) | hunting unused code before a cleanup | confidence-ranked findings, never silent deletion |
 | [`self-review`](skills/self-review/SKILL.md) | the diff is finished | read it like a hostile reviewer |
 | [`verify-done`](skills/verify-done/SKILL.md) | you're about to say "done" | evidence or it didn't happen |
 | [`git-hygiene`](skills/git-hygiene/SKILL.md) | anything touches version control | atomic commits, no destructive surprises |
 
-They map to phases of one loop. A typical feature may move through recon, TDD, self-review, and verification. A production bug moves from diagnosis to a TDD regression fix and verification. An AI-system change combines `evaluate-ai-changes` for probabilistic quality with `tdd-loop` for deterministic adapters. Load only one or two skills per phase, then hand off as the task changes.
+They map to phases of one loop. A typical feature may move through recon, TDD, self-review, and verification. A production bug moves from diagnosis to a TDD regression fix and verification. An AI-system change combines `evaluate-ai-changes` for probabilistic quality with `tdd-loop` for deterministic adapters. A cleanup pass runs `dead-code-audit` for the report, then `self-review` and `verify-done` once deletions are confirmed and applied. Load only one or two skills per phase, then hand off as the task changes.
 
-Why nine and not twenty? Triggering degrades as the catalog grows. Every description competes for attention, so this pack keeps phase boundaries explicit and adds behavioral routing cases for every skill. The ninth earns its place by covering probabilistic AI-system evaluation without duplicating deterministic TDD.
+Why ten and not twenty? Triggering degrades as the catalog grows. Every description competes for attention, so this pack keeps phase boundaries explicit and adds behavioral routing cases for every skill. Each entry earns its place by covering a phase nothing else in the pack duplicates.
 
 ---
 
@@ -118,6 +119,7 @@ senior-agent-skills/
     |-- debug-protocol/SKILL.md
     |-- evaluate-ai-changes/SKILL.md
     |-- safe-refactor/SKILL.md
+    |-- dead-code-audit/SKILL.md
     |-- self-review/SKILL.md
     |-- verify-done/SKILL.md
     \-- git-hygiene/SKILL.md
