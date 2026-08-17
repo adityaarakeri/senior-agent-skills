@@ -409,7 +409,7 @@
     <div class="side-group">
       <p class="side-label">Guide</p>
       <a href="#install" data-spy="install">Install</a>
-      <a href="#skills" data-spy="skills">The nine skills</a>
+      <a href="#skills" data-spy="skills">The ten skills</a>
       <a href="#harness" data-spy="harness">Per harness</a>
       <a href="#model" data-spy="model">Model and effort</a>
       <a href="#workflows" data-spy="workflows">Workflows</a>
@@ -425,6 +425,7 @@
         <a class="tree-item" href="#s-debug-protocol">debug-protocol<span class="ext">.md</span></a>
         <a class="tree-item" href="#s-evaluate-ai-changes">evaluate-ai-changes<span class="ext">.md</span></a>
         <a class="tree-item" href="#s-safe-refactor">safe-refactor<span class="ext">.md</span></a>
+        <a class="tree-item" href="#s-dead-code-audit">dead-code-audit<span class="ext">.md</span></a>
         <a class="tree-item" href="#s-self-review">self-review<span class="ext">.md</span></a>
         <a class="tree-item" href="#s-verify-done">verify-done<span class="ext">.md</span></a>
         <a class="tree-item" href="#s-git-hygiene">git-hygiene<span class="ext">.md</span></a>
@@ -455,9 +456,9 @@
         </nav>
       </div>
       <h1>Make a coding agent behave like a careful senior engineer.</h1>
-      <p class="lede">Nine portable playbooks that cover the whole loop, from understanding a repo to evaluating AI changes and committing the diff. One <code>SKILL.md</code> format, working identically across Claude Code, Codex CLI, Google Antigravity, OpenCode, GitHub Copilot, and Cursor.</p>
+      <p class="lede">Ten portable playbooks that cover the whole loop, from understanding a repo to evaluating AI changes and committing the diff. One <code>SKILL.md</code> format, working identically across Claude Code, Codex CLI, Google Antigravity, OpenCode, GitHub Copilot, and Cursor.</p>
       <div class="spec">
-        <span><b>9</b> skills</span>
+        <span><b>10</b> skills</span>
         <span><b>6</b> harnesses</span>
         <span><b>1</b> shared format</span>
         <span><b>0</b> dependencies</span>
@@ -487,7 +488,7 @@
 
       <!-- 2 · SKILLS -->
       <section id="skills">
-        <div class="sec-head"><span class="sec-n">02</span><h2>The nine skills</h2></div>
+        <div class="sec-head"><span class="sec-n">02</span><h2>The ten skills</h2></div>
         <p class="sec-sub">Each one names a failure mode agents fall into, then hands the model a playbook to avoid it. They read in the order work actually happens.</p>
         <p class="loopline"><b>&gt;</b> They form one loop: understand, plan, build, then review, prove, commit, and back around.</p>
 
@@ -533,22 +534,29 @@
           <p class="use"><span class="caret">&gt;</span><span>"Extract the auth logic with safe-refactor."</span></p>
         </div>
 
+        <div class="skill" id="s-dead-code-audit">
+          <div class="skill-top"><span class="skill-phase"><b>07</b> · Audit</span><h3 class="skill-name">dead-code-audit</h3></div>
+          <p class="prob"><b>The problem.</b> Repos accumulate unreferenced functions, orphaned files, stale CI, and dependencies nothing imports, and no one has time to hunt them down by hand, or the confidence to delete them.</p>
+          <p class="fix">Sizes the repo to pick a scan strategy, runs language-appropriate dead-code tools, then checks every candidate against reflection, DI, public-API, and test-only traps before assigning a confidence tier. Never deletes without explicit confirmation.</p>
+          <p class="use"><span class="caret">&gt;</span><span>"Audit this repo and tell me what's safe to delete."</span></p>
+        </div>
+
         <div class="skill" id="s-self-review">
-          <div class="skill-top"><span class="skill-phase"><b>07</b> · Review</span><h3 class="skill-name">self-review</h3></div>
+          <div class="skill-top"><span class="skill-phase"><b>08</b> · Review</span><h3 class="skill-name">self-review</h3></div>
           <p class="prob"><b>The problem.</b> The author's context is a blindfold. You see what the code was meant to do, which is exactly not what a reviewer needs to see.</p>
           <p class="fix">Reads the full diff as a skeptical stranger, walks the unhappy paths, traces changed trust boundaries for injection, authorization, secrets, and data exposure, and strips leftover debug code.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Run self-review on the whole diff before we commit."</span></p>
         </div>
 
         <div class="skill" id="s-verify-done">
-          <div class="skill-top"><span class="skill-phase"><b>08</b> · Prove</span><h3 class="skill-name">verify-done</h3></div>
+          <div class="skill-top"><span class="skill-phase"><b>09</b> · Prove</span><h3 class="skill-name">verify-done</h3></div>
           <p class="prob"><b>The problem.</b> "Should work" converts your one review pass into a debugging session, and trust erodes fast after the second time it happens.</p>
           <p class="fix">An evidence gate before anything is called done: it builds, tests pass with real numbers reported, and the actual thing was run once on real input. Evidence or it did not happen.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Use verify-done before you say it's finished."</span></p>
         </div>
 
         <div class="skill" id="s-git-hygiene">
-          <div class="skill-top"><span class="skill-phase"><b>09</b> · Commit</span><h3 class="skill-name">git-hygiene</h3></div>
+          <div class="skill-top"><span class="skill-phase"><b>10</b> · Commit</span><h3 class="skill-name">git-hygiene</h3></div>
           <p class="prob"><b>The problem.</b> Messy history breaks bisect and blame, and a single unasked-for destructive command torches trust instantly.</p>
           <p class="fix">Atomic commits with meaningful messages, plus a hard rule that force-push, reset, and clean require an explicit instruction naming the command before they run.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Commit this with git-hygiene, root cause in the message."</span></p>
@@ -577,7 +585,7 @@
         <div class="panel active" id="panel-claude" role="tabpanel" aria-labelledby="tab-claude">
           <div class="row"><h3>Install</h3><p>Personal in <code>~/.claude/skills/</code>, or per-repo in <code>.claude/skills/</code>. A project skill shadows a personal one of the same name, so one repo can carry stricter rules.</p></div>
           <div class="row"><h3>Trigger</h3><p>Describe the task and the matching skill loads on its own, or name it directly to be sure: "use the plan-first skill, then implement it."</p></div>
-          <div class="row"><h3>Verify</h3><p class="muted">Ask "which skills do you currently have available?" and confirm all nine are listed. Restart the session after any edit.</p></div>
+          <div class="row"><h3>Verify</h3><p class="muted">Ask "which skills do you currently have available?" and confirm all ten are listed. Restart the session after any edit.</p></div>
         </div>
         <div class="panel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" hidden>
           <div class="row"><h3>Install</h3><p>Installer targets <code>~/.codex/skills/</code>. Codex also reads <code>.agents/skills/</code> in a repo and <code>~/.agents/skills/</code> for a personal library.</p></div>
@@ -602,7 +610,7 @@
         <div class="panel" id="panel-cursor" role="tabpanel" aria-labelledby="tab-cursor" hidden>
           <div class="row"><h3>Install</h3><p>Project skills live in <code>.cursor/skills/</code> or the shared <code>.agents/skills/</code> path. The installer also targets <code>~/.cursor/skills/</code> for Cursor builds with personal-skill support.</p></div>
           <div class="row"><h3>Trigger</h3><p>Cursor discovers skills from their descriptions and loads the full instructions when the task matches. Name a skill directly when you want to force an explicit workflow.</p></div>
-          <div class="row"><h3>Verify</h3><p class="muted">Start a fresh agent session after installation, then ask which skills are available and confirm all nine appear.</p></div>
+          <div class="row"><h3>Verify</h3><p class="muted">Start a fresh agent session after installation, then ask which skills are available and confirm all ten appear.</p></div>
         </div>
       </section>
 
@@ -627,7 +635,7 @@
           <div>
             <p class="lvl">Standard reasoning</p>
             <h4>Procedural skills</h4>
-            <ul><li>repo-recon</li><li>tdd-loop</li><li>self-review</li><li>verify-done · git-hygiene</li></ul>
+            <ul><li>repo-recon</li><li>tdd-loop</li><li>dead-code-audit</li><li>self-review</li><li>verify-done · git-hygiene</li></ul>
             <p class="why">These are follow-the-checklist work. A default model at normal effort executes them faithfully, so save the budget for where it moves the needle.</p>
           </div>
         </div>
@@ -641,13 +649,13 @@
           <div class="r"><span class="h">Copilot</span><p class="d">Session model selection, with auto-routing in newer builds, entirely outside the skill.</p></div>
           <div class="r"><span class="h">Cursor</span><p class="d">Model selected per agent session; skill instructions run on the active model without choosing one themselves.</p></div>
         </div>
-        <p class="sec-sub" style="margin:1.3rem 0 0;">One nuance: some harnesses let a named subagent pin a specific model, and a skill's text can point at such an agent. That is still the harness choosing the model, invoked by name, not the skill reaching down to swap engines. The pack keeps all nine free of that so they stay portable.</p>
+        <p class="sec-sub" style="margin:1.3rem 0 0;">One nuance: some harnesses let a named subagent pin a specific model, and a skill's text can point at such an agent. That is still the harness choosing the model, invoked by name, not the skill reaching down to swap engines. The pack keeps all ten free of that so they stay portable.</p>
       </section>
 
       <!-- 5 · WORKFLOWS -->
       <section id="workflows">
         <div class="sec-head"><span class="sec-n">05</span><h2>How they chain in practice</h2></div>
-        <p class="sec-sub">On a real task you rarely touch all nine. The skills reference each other where the phases connect, so a natural chain forms on its own.</p>
+        <p class="sec-sub">On a real task you rarely touch all ten. The skills reference each other where the phases connect, so a natural chain forms on its own.</p>
         <div class="flows">
           <div class="flow">
             <p class="tag">Greenfield feature</p>
@@ -663,6 +671,11 @@
             <p class="tag">Refactor, thin coverage</p>
             <h4>Restructure without breaking</h4>
             <ol><li>safe-refactor writes characterization tests</li><li>structure changes in small verified steps</li><li>self-review confirms zero behavior change</li><li>verify-done checks old names return no hits</li></ol>
+          </div>
+          <div class="flow">
+            <p class="tag">Repo cleanup</p>
+            <h4>Bloated codebase, unclear what's safe to cut</h4>
+            <ol><li>dead-code-audit produces a confidence-tiered report</li><li>you confirm which tiers to delete</li><li>self-review reads the deletion diff</li><li>verify-done confirms the build and suite still pass</li></ol>
           </div>
           <div class="flow">
             <p class="tag">AI-system change</p>
@@ -712,7 +725,7 @@
         </details>
 
         <footer>
-          <p>senior-agent-skills · 9 skills · 6 harnesses</p>
+          <p>senior-agent-skills · 10 skills · 6 harnesses</p>
 
         </footer>
       </section>
