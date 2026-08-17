@@ -79,7 +79,7 @@ Skills work the same way. The agent always carries the menu (each skill's name a
 | [`plan-first`](skills/plan-first/SKILL.md) | the change is wide, deep, or irreversible | plans are cheaper than rework |
 | [`tdd-loop`](skills/tdd-loop/SKILL.md) | building features or fixing bugs | red, then green, never fake the green |
 | [`debug-protocol`](skills/debug-protocol/SKILL.md) | something's broken, cause unknown | reproduce first, one hypothesis at a time |
-| [evaluate-ai-changes](skills/evaluate-ai-changes/SKILL.md) | prompts, models, RAG, tools, or agent behavior change | evaluate quality, safety, latency, and cost |
+| [`evaluate-ai-changes`](skills/evaluate-ai-changes/SKILL.md) | prompts, models, RAG, tools, or agent behavior change | evaluate quality, safety, latency, and cost |
 | [`safe-refactor`](skills/safe-refactor/SKILL.md) | restructuring without behavior change | small steps, tests between each |
 | [`dead-code-audit`](skills/dead-code-audit/SKILL.md) | hunting unused code before a cleanup | confidence-ranked findings, never silent deletion |
 | [`self-review`](skills/self-review/SKILL.md) | the diff is finished | read it like a hostile reviewer |

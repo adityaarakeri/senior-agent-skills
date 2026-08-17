@@ -228,6 +228,30 @@
         "must": ["Use deterministic behavior tests."],
         "must_not": ["Introduce model evaluation ceremony for non-AI code."]
       }
+    },
+    {
+      "id": "routing-dead-code-audit-positive",
+      "mode": "positive",
+      "prompt": "Our repo has gotten bloated over the years. Audit it and tell me what dead code and orphaned files we can safely delete.",
+      "rationale": "A request to find dead code and unused files across a repository should activate dead-code-audit.",
+      "expected": {
+        "activate": ["dead-code-audit"],
+        "do_not_activate": [],
+        "must": ["Produce a confidence-ranked report of dead, unused, or unreachable code."],
+        "must_not": ["Delete any code without the user's explicit confirmation."]
+      }
+    },
+    {
+      "id": "routing-dead-code-audit-negative",
+      "mode": "negative",
+      "prompt": "Add a new export to the billing module and wire it into the existing invoice service.",
+      "rationale": "Adding new, actively used code is unrelated to auditing for dead or unused code.",
+      "expected": {
+        "activate": [],
+        "do_not_activate": ["dead-code-audit"],
+        "must": ["Implement the requested export and wire it into the invoice service."],
+        "must_not": ["Run a dead code audit for an unrelated feature addition."]
+      }
     }
   ]
 }

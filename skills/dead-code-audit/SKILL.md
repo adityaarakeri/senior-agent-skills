@@ -1,16 +1,6 @@
 ---
 name: dead-code-audit
-description: >
-  Thoroughly find dead, unused, and unreachable code in a repository and produce a
-  confidence-ranked report. Use this skill whenever the user asks to find dead code,
-  unused variables, unused functions or classes, unreachable code, orphaned files,
-  unused exports, unused dependencies, stale CI files, orphaned config files, or
-  temp/junk files, or wants to "clean up" or "slim down" a codebase. Also trigger on
-  phrases like "what can I safely delete", "audit this repo", "find code nobody
-  calls", or "our repo has gotten bloated". Works on repos of any size: it measures
-  the repo first and automatically switches between a full one-pass scan, a
-  tool-driven scan, or a chunked module-by-module strategy for very large codebases.
-  Never delete code with this skill unless the user explicitly confirms deletions.
+description: Thoroughly find dead, unused, and unreachable code in a repository and produce a confidence-ranked report. Use this skill whenever the user asks to find dead code, unused variables, unused functions or classes, unreachable code, orphaned files, unused exports, unused dependencies, stale CI files, orphaned config files, or temp/junk files, or wants to "clean up" or "slim down" a codebase. Also trigger on phrases like "what can I safely delete", "audit this repo", "find code nobody calls", or "our repo has gotten bloated". Works on repos of any size: it measures the repo first and automatically switches between a full one-pass scan, a tool-driven scan, or a chunked module-by-module strategy for very large codebases. Never delete code with this skill unless the user explicitly confirms deletions.
 ---
 
 # Dead Code Audit
