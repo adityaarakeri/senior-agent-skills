@@ -229,6 +229,12 @@
   .sec-sub{ color:var(--muted); font-size:.96rem; margin:0 0 1.6rem; max-width:60ch; }
 
   /* install modes */
+  .os-switch{ display:inline-flex; gap:2px; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:2px; margin-top:1.1rem; }
+  .os-btn{ font-family:var(--f-mono); font-size:.76rem; color:var(--muted); background:none; border:none; padding:.4rem .85rem; border-radius:999px; cursor:pointer; transition:background .18s ease, color .18s ease; }
+  .os-btn[aria-selected="true"]{ background:var(--accent); color:var(--on-accent); font-weight:600; }
+  @media (hover:hover){ .os-btn:not([aria-selected="true"]):hover{ color:var(--text); } }
+  .os-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .os-content pre{ margin-top:.6rem; }
   .modes{ display:grid; grid-template-columns:1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:1.1rem; }
   .modes div{ background:var(--surface); padding:1rem 1.1rem; }
   .modes .cmd{ font-family:var(--f-mono); font-size:.82rem; color:var(--text); margin:0 0 .35rem; }
@@ -468,21 +474,69 @@
       <section id="install">
         <div class="sec-head"><span class="sec-n">01</span><h2>Install once, inherit everywhere</h2></div>
         <p class="sec-sub">The installer symlinks each skill into every harness's directory, so you edit one canonical copy and all six pick it up. Restart your agent afterward so it rescans.</p>
-        <pre><code>git clone git@github.com:adityaarakeri/senior-agent-skills.git; cd senior-agent-skills
+
+        <div class="os-switch" role="tablist" aria-label="Operating system">
+          <button class="os-btn" type="button" role="tab" aria-selected="true" data-os="mac">macOS</button>
+          <button class="os-btn" type="button" role="tab" aria-selected="false" data-os="linux">Linux</button>
+          <button class="os-btn" type="button" role="tab" aria-selected="false" data-os="windows">Windows</button>
+        </div>
+
+        <div class="os-content" data-os="mac">
+          <pre><code>git clone git@github.com:adityaarakeri/senior-agent-skills.git; cd senior-agent-skills
 ./install.sh</code></pre>
-        <div class="modes">
-          <div>
-            <p class="cmd">./install.sh</p>
-            <p class="desc">User-level symlinks into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
+          <div class="modes">
+            <div>
+              <p class="cmd">./install.sh</p>
+              <p class="desc">User-level symlinks into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
+            </div>
+            <div>
+              <p class="cmd">./install.sh <b>--copy</b></p>
+              <p class="desc">Independent copies instead of symlinks, for when you want each harness to drift on its own.</p>
+            </div>
+            <div>
+              <p class="cmd">./install.sh <b>--project</b></p>
+              <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
+            </div>
           </div>
-          <div>
-            <p class="cmd">./install.sh <b>--copy</b></p>
-            <p class="desc">Independent copies instead of symlinks, for when you want each harness to drift on its own.</p>
+        </div>
+
+        <div class="os-content" data-os="linux" hidden>
+          <pre><code>git clone git@github.com:adityaarakeri/senior-agent-skills.git; cd senior-agent-skills
+./install.sh</code></pre>
+          <div class="modes">
+            <div>
+              <p class="cmd">./install.sh</p>
+              <p class="desc">User-level symlinks into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
+            </div>
+            <div>
+              <p class="cmd">./install.sh <b>--copy</b></p>
+              <p class="desc">Independent copies instead of symlinks, for when you want each harness to drift on its own.</p>
+            </div>
+            <div>
+              <p class="cmd">./install.sh <b>--project</b></p>
+              <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
+            </div>
           </div>
-          <div>
-            <p class="cmd">./install.sh <b>--project</b></p>
-            <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
+        </div>
+
+        <div class="os-content" data-os="windows" hidden>
+          <pre><code>git clone git@github.com:adityaarakeri/senior-agent-skills.git; cd senior-agent-skills
+.\install.ps1</code></pre>
+          <div class="modes">
+            <div>
+              <p class="cmd">.\install.ps1</p>
+              <p class="desc">User-level directory links into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
+            </div>
+            <div>
+              <p class="cmd">.\install.ps1 <b>--copy</b></p>
+              <p class="desc">Independent copies instead of links, for when you want each harness to drift on its own.</p>
+            </div>
+            <div>
+              <p class="cmd">.\install.ps1 <b>--project</b></p>
+              <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
+            </div>
           </div>
+          <p class="sec-sub" style="margin-top:.9rem;">Requires PowerShell 5.1+. Run from a PowerShell prompt, not <code>cmd.exe</code>. Uses directory junctions rather than symlinks, so no elevation or Developer Mode is needed.</p>
         </div>
       </section>
 
@@ -775,6 +829,22 @@
       backdrop.addEventListener('click', function(){ openNav(false); });
       side.addEventListener('click', function(e){ if (e.target.closest('a')) openNav(false); });
       document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && side.classList.contains('open')) openNav(false); });
+    }
+
+    // ----- install OS switch -----
+    var osBtns = Array.prototype.slice.call(document.querySelectorAll('.os-btn'));
+    var osContents = Array.prototype.slice.call(document.querySelectorAll('.os-content'));
+    function activateOs(os){
+      osBtns.forEach(function(b){ b.setAttribute('aria-selected', b.getAttribute('data-os') === os ? 'true' : 'false'); });
+      osContents.forEach(function(c){ c.hidden = c.getAttribute('data-os') !== os; });
+    }
+    osBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){ activateOs(btn.getAttribute('data-os')); });
+    });
+    if (osBtns.length){
+      var uaHints = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+      var guessedOs = /win/i.test(uaHints) ? 'windows' : (/linux/i.test(uaHints) && !/android/i.test(uaHints) ? 'linux' : 'mac');
+      activateOs(guessedOs);
     }
 
     // ----- harness tabs -----
