@@ -5,7 +5,7 @@
 [![skills.sh installs](https://skills.sh/b/adityaarakeri/senior-agent-skills)](https://skills.sh/adityaarakeri/senior-agent-skills)
 [![Validate repository](https://github.com/adityaarakeri/senior-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/adityaarakeri/senior-agent-skills/actions/workflows/validate.yml)
 
-[Quick start](#quick-start) · [Ten example prompts](#the-ten-skills) · [Watch the demo](docs/demo.mp4) · [Runbook](RUNBOOK.md) · [Evaluation](#evaluating-skill-behavior) · [Limitations](#honest-limitations)
+[Quick start](#quick-start) · [Ten example prompts](#the-ten-skills) · [Watch the demo](docs/demo.mp4) · [Runbook](RUNBOOK.md) · [36 evaluation cases](#evaluating-skill-behavior) · [Limitations](#honest-limitations)
 
 Ten plain Markdown playbooks work with agents that read `SKILL.md`, including Claude Code, Codex, OpenCode, Antigravity, GitHub Copilot and Cursor. Each skill covers one phase of work. Start with one or install the full set.
 
@@ -131,7 +131,11 @@ Each skill is just a folder with a `SKILL.md`: YAML frontmatter (`name` + `descr
 
 ## Evaluating skill behavior
 
-Repository validation checks names, allowed frontmatter, links, evaluation schema, known skill references, and positive/negative case coverage:
+The **36 evaluation cases** cover all ten skills. They test [when a skill should activate](evals/cases/routing.json), [which skill takes priority](evals/cases/collisions.json) and [when an agent must stop for authorization](evals/cases/authorization.json).
+
+The [July 2026 results](evals/results/) include six scored runs across three distinct cases. Two additional runs were excluded because the agent saw expected answers. These historical scores predate the current skill descriptions. Run `python3 scripts/eval_report.py` to see which cases still lack scores.
+
+Run these checks to validate skill metadata, links, case structure and positive and negative coverage for each skill.
 
 ```bash
 python3 -m unittest discover -s tests -v
