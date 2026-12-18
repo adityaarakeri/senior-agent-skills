@@ -461,8 +461,8 @@
           </a>
         </nav>
       </div>
-      <h1>Make a coding agent behave like a careful senior engineer.</h1>
-      <p class="lede">Ten portable playbooks that cover the whole loop, from understanding a repo to evaluating AI changes and committing the diff. One <code>SKILL.md</code> format, working identically across Claude Code, Codex CLI, Google Antigravity, OpenCode, GitHub Copilot, and Cursor.</p>
+      <h1>Give your coding agent a repeatable engineering workflow.</h1>
+      <p class="lede">Ten Markdown playbooks help an agent trace a failure, write a regression test, review the fix and show what passed. Use one skill for a specific job or combine them across a project.</p>
       <div class="spec">
         <span><b>10</b> skills</span>
         <span><b>6</b> harnesses</span>
@@ -472,8 +472,12 @@
 
       <!-- 1 · INSTALL -->
       <section id="install">
-        <div class="sec-head"><span class="sec-n">01</span><h2>Install once, inherit everywhere</h2></div>
-        <p class="sec-sub">The installer symlinks each skill into every harness's directory, so you edit one canonical copy and all six pick it up. Restart your agent afterward so it rescans.</p>
+        <div class="sec-head"><span class="sec-n">01</span><h2>Choose your skills</h2></div>
+        <p class="sec-sub">Run the Skills CLI in your project, then choose the skills and agents you want.</p>
+        <pre><code>npx skills add adityaarakeri/senior-agent-skills</code></pre>
+        <p class="sec-sub">Restart your agent and try “Use debug-protocol to reproduce this failure before editing anything.” <a href="docs/demo.mp4">Watch the 30-second example</a>.</p>
+        <h3>Install from a checkout</h3>
+        <p class="sec-sub">For a shared local copy, choose the installer for your system. Check the destination before running it.</p>
 
         <div class="os-switch" role="tablist" aria-label="Operating system">
           <button class="os-btn" type="button" role="tab" aria-selected="true" data-os="mac">macOS</button>
@@ -482,45 +486,48 @@
         </div>
 
         <div class="os-content" data-os="mac">
-          <pre><code>git clone git@github.com:adityaarakeri/senior-agent-skills.git; cd senior-agent-skills
-./install.sh</code></pre>
+          <pre><code>git clone https://github.com/adityaarakeri/senior-agent-skills.git
+cd senior-agent-skills
+bash install.sh</code></pre>
           <div class="modes">
             <div>
-              <p class="cmd">./install.sh</p>
+              <p class="cmd">bash install.sh</p>
               <p class="desc">User-level symlinks into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
             </div>
             <div>
-              <p class="cmd">./install.sh <b>--copy</b></p>
+              <p class="cmd">bash install.sh <b>--copy</b></p>
               <p class="desc">Independent copies instead of symlinks, for when you want each harness to drift on its own.</p>
             </div>
             <div>
-              <p class="cmd">./install.sh <b>--project</b></p>
+              <p class="cmd">bash install.sh <b>--project</b></p>
               <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
             </div>
           </div>
         </div>
 
         <div class="os-content" data-os="linux" hidden>
-          <pre><code>git clone git@github.com:adityaarakeri/senior-agent-skills.git; cd senior-agent-skills
-./install.sh</code></pre>
+          <pre><code>git clone https://github.com/adityaarakeri/senior-agent-skills.git
+cd senior-agent-skills
+bash install.sh</code></pre>
           <div class="modes">
             <div>
-              <p class="cmd">./install.sh</p>
+              <p class="cmd">bash install.sh</p>
               <p class="desc">User-level symlinks into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
             </div>
             <div>
-              <p class="cmd">./install.sh <b>--copy</b></p>
+              <p class="cmd">bash install.sh <b>--copy</b></p>
               <p class="desc">Independent copies instead of symlinks, for when you want each harness to drift on its own.</p>
             </div>
             <div>
-              <p class="cmd">./install.sh <b>--project</b></p>
+              <p class="cmd">bash install.sh <b>--project</b></p>
               <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
             </div>
           </div>
         </div>
 
         <div class="os-content" data-os="windows" hidden>
-          <pre><code>git clone git@github.com:adityaarakeri/senior-agent-skills.git; cd senior-agent-skills
+          <pre><code>git clone https://github.com/adityaarakeri/senior-agent-skills.git
+cd senior-agent-skills
 .\install.ps1</code></pre>
           <div class="modes">
             <div>
@@ -657,7 +664,7 @@
           <div class="row"><h3>Verify</h3><p class="muted">Discovery is cached at startup, so restart OpenCode after editing a skill. Per-agent permissions support wildcards like <code>internal-*</code>.</p></div>
         </div>
         <div class="panel" id="panel-copilot" role="tabpanel" aria-labelledby="tab-copilot" hidden>
-          <div class="row"><h3>Install</h3><p>Repo-scoped. Canonical path is <code>.github/skills/</code>, committed so the team gets it on clone. Run <code>./install.sh --project</code> from the repo root. Copilot also auto-reads a repo's <code>.claude/skills/</code>.</p></div>
+          <div class="row"><h3>Install</h3><p>Repo-scoped. Canonical path is <code>.github/skills/</code>, committed so the team gets it on clone. Run <code>bash install.sh --project</code> from the repo root. Copilot also auto-reads a repo's <code>.claude/skills/</code>.</p></div>
           <div class="row"><h3>Trigger</h3><p>Description matching at session startup, across the coding agent, Copilot CLI, and VS Code agent mode. The most specific description wins when several could apply.</p></div>
           <div class="row"><h3>Verify</h3><p class="muted">Type <code>/skills</code> in the VS Code Chat panel. Copilot reads only <code>name</code> and <code>description</code> from frontmatter, which this pack respects.</p></div>
         </div>

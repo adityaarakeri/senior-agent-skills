@@ -1,6 +1,6 @@
 ---
 name: safe-refactor
-description: Change internal code structure while preserving observable behavior through small verified steps. Use for renames, extractions, moves, decomposition, and duplication removal when behavior must remain stable. Do not use for bug fixes, public contract changes, dependency or framework migrations, schema migrations, or other work expected to change compatibility or runtime behavior.
+description: Restructure code without changing behavior. Use to rename internal symbols, move files, extract helpers, split large functions or remove duplication while keeping public contracts stable. Use tdd-loop for behavior fixes and plan-first for compatibility changes or migrations.
 ---
 
 # Safe Refactor
@@ -27,3 +27,7 @@ Include public APIs and types, serialized and database representations, errors, 
 - Confirm snapshots, golden files, generated output, and public contracts did not change unless explicitly approved.
 - Search for obsolete names and paths after moves or renames.
 - Review the final diff for a clear structural improvement and no hidden behavior change.
+
+## Example output (illustrative excerpt)
+
+> Moved the internal tax helper into billing. All 23 billing tests passed before and after the move. No references to the old import remain and public exports are unchanged.

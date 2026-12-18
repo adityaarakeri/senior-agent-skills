@@ -1,6 +1,6 @@
 ---
 name: dead-code-audit
-description: Thoroughly find dead, unused, and unreachable code in a repository and produce a confidence-ranked report. Use this skill whenever the user asks to find dead code, unused variables, unused functions or classes, unreachable code, orphaned files, unused exports, unused dependencies, stale CI files, orphaned config files, or temp/junk files, or wants to "clean up" or "slim down" a codebase. Also trigger on phrases like "what can I safely delete", "audit this repo", "find code nobody calls", or "our repo has gotten bloated". Works on repos of any size: it measures the repo first and automatically switches between a full one-pass scan, a tool-driven scan, or a chunked module-by-module strategy for very large codebases. Never delete code with this skill unless the user explicitly confirms deletions.
+description: Find dead code, unused exports and dependencies, unreachable branches, orphaned files, stale CI and unused configuration. Use when a repository feels bloated or someone asks what can be safely deleted. Rank candidates by confidence. Use self-review for defect reviews. Never delete without explicit confirmation after the report.
 ---
 
 # Dead Code Audit
@@ -169,3 +169,7 @@ than one person wandering everywhere:
   deleted branches, and CI helper scripts nothing references
 - Config files whose consuming tool is absent from every manifest, CI file, and
   Makefile (see `references/configs-ci-hygiene.md`)
+
+## Example output (illustrative excerpt)
+
+> Tier 3 — `src/client.ts:42` exports `legacyClient`. No internal callers surfaced, but the package still exposes it to external users. Keep it pending consumer review. No files removed.

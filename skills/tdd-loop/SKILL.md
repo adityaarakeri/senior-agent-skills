@@ -1,6 +1,6 @@
 ---
 name: tdd-loop
-description: Implement a known feature, behavior change, or diagnosed bug with a red-green-refactor loop. Use when the user asks to add, build, implement, or fix behavior and automated tests exist or should exist. For an unknown failure cause use debug-protocol first; for model, prompt, RAG, or agent quality use evaluate-ai-changes alongside deterministic tests.
+description: Implement a feature, change behavior or fix a diagnosed bug using a failing test, a minimal fix and refactoring. Use for regression tests and deterministic adapters. Diagnose unknown failures with debug-protocol first. Pair model-facing changes with evaluate-ai-changes.
 ---
 
 # TDD Loop
@@ -30,3 +30,7 @@ Use a failing behavior test as the executable specification.
 - Add characterization tests before changing poorly understood legacy behavior.
 - Control time, randomness, concurrency, and external services where possible. For inherently stochastic AI behavior, use repeated evaluations through `evaluate-ai-changes` rather than pretending one unit test proves quality.
 - Treat a painful test as design feedback, not permission to skip coverage.
+
+## Example output (illustrative excerpt)
+
+> The new parser test failed on input without a trailing newline. Flushing the last token at EOF fixed it. All 18 parser tests passed, including empty input.

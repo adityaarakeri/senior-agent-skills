@@ -1,6 +1,6 @@
 ---
 name: plan-first
-description: Produce and maintain an implementation plan for risky, ambiguous, irreversible, or coordinated changes, and whenever the user asks for a plan or approach. Trigger on public contracts, schemas, auth, payments, migrations, build or deployment systems, and material design choices. Do not use for low-risk mechanical work with an obvious established implementation.
+description: Plan a change before coding when asked for an approach or when risk, ambiguity, coordination or irreversible decisions matter. Use for public APIs, authentication, payments, migrations, major upgrades and deployment changes. Stop after the plan for plan-only requests. Skip routine mechanical edits.
 ---
 
 # Plan First
@@ -33,3 +33,7 @@ Keep the plan concise and include:
 3. Update the plan when evidence invalidates an assumption. Explain material pivots instead of silently improvising.
 4. Keep at most one phase active and reconcile every item as completed, blocked, or cancelled before handoff.
 5. Treat non-goals as constraints. Do not expand the task because an adjacent improvement looks useful.
+
+## Example output (illustrative excerpt)
+
+> For the webhook rollout, first test the existing payload contract, then add the optional field behind a flag. Canary with one tenant and disable the flag if delivery failures rise. No implementation changes.

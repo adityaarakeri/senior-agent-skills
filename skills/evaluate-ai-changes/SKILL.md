@@ -1,6 +1,6 @@
 ---
 name: evaluate-ai-changes
-description: Evaluate changes to prompts, model or provider versions, RAG retrieval and ranking, tool schemas, agent policies, structured outputs, safety filters, and model routing. Use when AI-system quality, safety, latency, or cost may change. Do not use for ordinary deterministic code changes; use tdd-loop for those and combine both skills when an AI change also modifies deterministic adapters.
+description: Evaluate changes to LLM prompts, model versions, providers, RAG retrieval and ranking, tool schemas, structured outputs, agent policies, safety filters or routing. Compare quality, safety, latency and cost before rollout. Pair with tdd-loop for deterministic adapters and skip for ordinary code-only changes.
 ---
 
 # Evaluate AI Changes
@@ -28,3 +28,7 @@ Treat model behavior as a versioned, probabilistic product surface rather than a
 2. Version prompts, datasets, model settings, and graders. Record enough trace data to reproduce a result without retaining unnecessary sensitive content.
 3. Use canaries or shadow traffic when authorized, with monitoring, fallback, rollback, and kill criteria. Never exercise live users, send external messages, or incur material cost without explicit authority.
 4. Report the decision, evidence, regressions, uncertain slices, production coverage gaps, and rollback path. Use `verify-done` for the final implementation evidence gate.
+
+## Example output (illustrative excerpt)
+
+> Hold rollout. Across three offline trials, citation accuracy rose from 86% to 91%, but two refusal cases regressed in every trial. Keep the current prompt until both cases pass.

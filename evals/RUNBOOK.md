@@ -44,3 +44,15 @@ schema, and test coverage. They do not execute a model.
 Add a case when a real task exposes a new collision, unsafe action, or adherence
 failure. Keep prompts realistic and expected behavior observable. Every installed
 skill must retain at least one positive and one negative routing case.
+
+## Focus a rerun
+
+From the repository root run `python3 scripts/affected_cases.py HEAD` or replace
+`HEAD` with a baseline commit. The JSON list includes cases that require or exclude
+each changed skill, including untracked skill files. Changes to AGENTS.md, the
+rubric or case files select the entire current corpus. A focused list cannot
+detect every unexpected activation. Run the full suite before release.
+
+Use `python3 scripts/eval_report.py` for historical coverage and
+[benchmark instructions](../docs/benchmark.md) for comparisons. CI publishes
+the report and pull request selection as artifacts. Neither command runs a model.

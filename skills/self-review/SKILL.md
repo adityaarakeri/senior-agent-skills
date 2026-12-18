@@ -1,6 +1,6 @@
 ---
 name: self-review
-description: Review a completed diff or change set for correctness, security, regressions, scope, and missing tests. Use in author mode before handoff or in read-only mode when the user asks to review, inspect, check readiness, or report findings. Do not replace runtime completion evidence from verify-done, and do not fix findings during a review-only request.
+description: Review a pull request, completed diff or codebase for bugs, security issues, regressions and missing tests. Use before author handoff or when asked for code review and actionable findings. Keep review-only requests read-only. Use verify-done for execution evidence after review.
 ---
 
 # Self Review
@@ -25,3 +25,7 @@ Read the actual change as a skeptical maintainer, not from memory.
 ## Report
 
 Lead with independently actionable findings ordered by severity, each with a precise location, trigger, impact, evidence, and remediation direction. Then list material assumptions and verification gaps. If no finding survives validation, say so explicitly.
+
+## Example output (illustrative excerpt)
+
+> High — `orders/cache.ts:31` keys entries by order number alone. Two tenants with the same number can receive each other’s cached result. Include tenant ID and add a cross-tenant regression test.

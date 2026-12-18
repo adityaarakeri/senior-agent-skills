@@ -1,6 +1,6 @@
 ---
 name: debug-protocol
-description: Diagnose bugs, failing tests, crashes, regressions, flaky behavior, and performance failures when the cause is unknown. Use for stack traces, wrong output, intermittent failures, environment mismatches, or repeated unsuccessful fixes. Do not use when the root cause is already established and the task is to implement the known fix; hand that work to tdd-loop.
+description: Find the root cause of a failing test, crash, regression, slowdown or wrong output. Use when the cause is unknown, a failure is intermittent, environments differ or attempted fixes keep failing. Stop after diagnosis when asked. Hand confirmed fixes to tdd-loop.
 ---
 
 # Debug Protocol
@@ -27,3 +27,7 @@ Turn each debugging step into evidence that confirms or rejects one explanation.
 ## Evidence Report
 
 Report the reproduction, supported cause, rejected hypotheses, affected scope, confidence, and the next safe boundary. Do not round a plausible theory into a confirmed diagnosis.
+
+## Example output (illustrative excerpt)
+
+> Checkout timed out in 4 of 10 parallel runs and 0 of 10 isolated runs. Both workers wrote the same fixture. Separate fixture paths eliminated the failure in 10 parallel trials. No permanent change.

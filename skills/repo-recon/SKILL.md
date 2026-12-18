@@ -1,6 +1,6 @@
 ---
 name: repo-recon
-description: Map an unfamiliar repository, service, or module before non-trivial work. Use when entering a codebase not explored in the current session, onboarding, tracing an unknown flow, or recovering from a wrong structural assumption. Do not use for a scoped, obvious change when the relevant files, commands, and conventions are already known.
+description: Explain how an unfamiliar codebase works. Use for onboarding, mapping architecture, finding build and test commands, tracing a request through a service, or revisiting a mistaken assumption about a module. Keep exploration read-only unless an artifact is requested. Skip for obvious edits in familiar files.
 ---
 
 # Repo Recon
@@ -27,3 +27,7 @@ Map before changing. Keep recon proportional to the task and read-only unless th
 - Read a file before editing it and prefer an established sibling implementation.
 - Do not edit generated output when its source or generator is the real boundary.
 - Scale the pass to uncertainty and risk, not repository size. Stop when enough evidence exists to perform the requested task safely.
+
+## Example output (illustrative excerpt)
+
+> The checkout route calls orders.create, which queues a receipt after the transaction commits. The route tests passed with `npm test -- checkout`. Worker retry behavior remains unverified.

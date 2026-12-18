@@ -1,6 +1,6 @@
 ---
 name: verify-done
-description: Gate completion claims with observed build, test, runtime, documentation, and diff evidence. Use at the end of implementation or when the user asks whether existing work is complete. Do not use as the primary code-review workflow, and do not repair failures during a verification-only request unless the user separately authorizes implementation.
+description: Verify whether an implementation is ready to ship. Use after self-review or when asked to run checks, prove a fix works, or report what passed, failed or could not run. Use self-review for defect inspection. Do not repair failures during verification-only work.
 ---
 
 # Verify Done
@@ -25,3 +25,7 @@ Claim only what the available evidence demonstrates.
 ## Report
 
 State the command or action, observed result, and residual gap. If a gate fails during verification-only mode, report the task as not verified and stop. If repair is in scope, fix the cause and repeat the gate before claiming completion.
+
+## Example output (illustrative excerpt)
+
+> Build passed. `npm test` ran 42 tests with 41 passes, one failure and zero skips. The retry test timed out. Readiness remains unverified. No repairs attempted.

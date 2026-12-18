@@ -16,6 +16,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -30,3 +33,20 @@ jobs:
 
       - name: Validate repository
         run: python scripts/validate_repo.py
+
+      - name: Summarize recorded evaluation coverage
+        run: |
+          mkdir reports
+          python scripts/eval_report.py > reports/coverage.md
+          python scripts/eval_report.py --json > reports/coverage.json
+
+      - name: Select affected evaluation cases
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: python scripts/affected_cases.py "$BASE" > reports/affected.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-coverage
+          path: reports/

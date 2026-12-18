@@ -1,6 +1,6 @@
 ---
 name: git-hygiene
-description: Execute explicitly requested version-control mutations safely, including staging, commits, branches, merges, rebases, conflict resolution, undo operations, and pull-request preparation. Always use before force push, reset, clean, history rewrite, or deletion. Do not trigger for read-only status, diff, log, blame, or show requests that must leave repository state unchanged.
+description: Handle explicitly requested Git changes such as staging, committing, branching, merging, rebasing, resolving conflicts, pushing, undoing changes or preparing a pull request. Always use before destructive commands or history rewrites and confirm exact impact first. Skip read-only status, diff, log, blame and show requests.
 ---
 
 # Git Hygiene
@@ -28,3 +28,7 @@ Treat version-control state as user data. Mutate only the parts required by the 
 - Prefer `--force-with-lease` over an authorized force push and `revert` over resetting shared history.
 - Read both sides of conflicts and preserve both intents where compatible. Verify the semantic result after resolution.
 - Offer recovery through `reflog`, a backup branch, stash, or patch before destructive recovery, but do not create or apply them without authority.
+
+## Example output (illustrative excerpt)
+
+> Committed the installer and its tests as `abc1234`. The unrelated README edit remains unstaged. No push.
