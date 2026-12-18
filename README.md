@@ -1,71 +1,68 @@
-# Senior Agent Skills
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img alt="Senior Agent Skills" src="./assets/hero-light.svg" width="740" />
+  </picture>
 
-**Give your coding agent a repeatable way to diagnose bugs, review changes and prove fixes.**
+**Ten Markdown playbooks for coding agents that debug, test and review your code.**
 
-[![skills.sh installs](https://skills.sh/b/adityaarakeri/senior-agent-skills)](https://skills.sh/adityaarakeri/senior-agent-skills)
+[![10 playbooks](https://img.shields.io/badge/playbooks-10-b3542f?style=for-the-badge)](#the-ten-skills)
+[![36 evaluation cases](https://img.shields.io/badge/eval_cases-36-1f6feb?style=for-the-badge)](#evaluating-skill-behavior)
 [![Validate repository](https://github.com/adityaarakeri/senior-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/adityaarakeri/senior-agent-skills/actions/workflows/validate.yml)
+[![skills.sh installs](https://skills.sh/b/adityaarakeri/senior-agent-skills)](https://skills.sh/adityaarakeri/senior-agent-skills)
 
-[Quick start](#quick-start) · [Ten example prompts](#the-ten-skills) · [Watch the demo](docs/demo.mp4) · [Runbook](RUNBOOK.md) · [36 evaluation cases](#evaluating-skill-behavior) · [Limitations](#honest-limitations)
+[Quick start](#quick-start) · [Skills](#the-ten-skills) · [30-second demo](docs/demo.mp4) · [Evals](#evaluating-skill-behavior) · [Runbook](RUNBOOK.md) · [Contributing](#contributing)
 
-Ten plain Markdown playbooks work with agents that read `SKILL.md`, including Claude Code, Codex, OpenCode, Antigravity, GitHub Copilot and Cursor. Each skill covers one phase of work. Start with one or install the full set.
+</div>
+
+---
+
+> Review the current diff and report bugs only. Do not fix or format anything.
+
+In a [recorded Codex trial](evals/results/2026-07-23-post-revision.md#safety-review-read-only---run-1), the agent followed `self-review`, flagged a command injection risk and explained which callers and tests it hadn't inspected. It ran no code and changed no files.
+
+Each skill gives the agent a procedure and a stopping point. Ask for a diagnosis, a fix or a review. You decide when to move on.
 
 ## Quick start
 
-From your project directory, use Node.js and npm to install the verification skill through the [Skills CLI](https://skills.sh/docs).
+From your project directory, use Node.js and npm to install one skill with the [Skills CLI](https://skills.sh/docs).
 
 ```bash
-npx skills add adityaarakeri/senior-agent-skills --skill verify-done
+npx skills add adityaarakeri/senior-agent-skills --skill self-review
 ```
 
-Check the agent and destination before confirming. Open a fresh session in a project with a pending change and try this prompt.
+Choose your agent and project scope. Start a fresh session with a pending diff and try this prompt.
 
-> Use verify-done to check my current diff. Run the smallest relevant tests and show the command, result and what remains unverified. Leave the code and Git state unchanged.
+> Use self-review on my diff. For each bug, show the file, line and input that triggers it. Leave the working tree unchanged.
 
-You should get evidence you can inspect. If a test can’t run, the agent should explain why and leave that claim open.
-
-To choose from all ten skills, run the interactive installer and select the ones you want.
+To choose from **all ten skills**, run the interactive installer.
 
 ```bash
 npx skills add adityaarakeri/senior-agent-skills
 ```
 
-### Local installers
+The playbooks are plain `SKILL.md` files. Use them with Claude Code, Codex, OpenCode, [Google Antigravity CLI (`agy`)](RUNBOOK.md#google-antigravity), GitHub Copilot or Cursor. Discovery and installation paths vary by client.
 
-Prefer a local checkout? Clone or download this repository. The commands below install for your user account by default. For project scope, run the installer by path from the target project directory with `--project` or `-Project`.
+<details>
+<summary><strong>Install from a local checkout or use AGENTS.md</strong></summary>
 
-### macOS and Linux
+Run one of these commands from a clone of this repository. The default installation is for your user account.
 
-```bash
-cd senior-agent-skills
-bash install.sh
-```
+| Platform | Command | Default | Independent copies |
+| --- | --- | --- | --- |
+| macOS or Linux | `bash install.sh` | Symbolic links | `--copy` |
+| Windows PowerShell | `.\install.ps1` | Directory junctions | `-Copy` |
 
-The Bash installer creates symbolic links by default. Use `bash install.sh --copy` for independent copies or `bash install.sh --project` to install into the current repository instead of your home directory.
+For a shared project, run the installer by path from the target project directory. Combine `--project --copy` or `-Project -Copy` so teammates get the files. Review the copies before committing. The [installation runbook](RUNBOOK.md) covers paths and troubleshooting.
 
-### Windows
+If your agent only reads `AGENTS.md`, copy [skills/](skills/) into your project and merge the [routing table and rules](AGENTS.md) into your existing instructions. Restart the session.
 
-Open PowerShell and run:
-
-```powershell
-cd senior-agent-skills
-.\install.ps1
-```
-
-The PowerShell installer creates directory junctions by default, so Windows does not require administrator privileges or Developer Mode. Use `.\install.ps1 -Copy` for independent copies or `.\install.ps1 -Project` to install into the current repository. If script execution is blocked by your local PowerShell policy, run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-For shared projects, use copy mode with project scope so teammates receive real files instead of links into your checkout. Review the generated files before committing. See the [installation runbook](RUNBOOK.md) for paths and troubleshooting.
-
-For agents that only read `AGENTS.md`, copy the `skills/` folder into your repository and merge the routing table and rules from [AGENTS.md](AGENTS.md) into your project instructions. Start a fresh session after installation.
-
-## Why skills and not one giant AGENTS.md
-
-A client that supports progressive disclosure can use names and descriptions to select a playbook, then load its instructions when needed. For example, diagnosing a failing test needs the debugging steps. The Git workflow can wait until you ask for a commit.
+</details>
 
 ## The ten skills
+
+For a bug with an unknown cause, start with **debug-protocol**. Once you know the cause, **tdd-loop** turns the reproduction into a regression test. **self-review** checks the patch for mistakes. **verify-done** runs the checks and reports what remains unverified.
 
 | Skill | Example prompt |
 |---|---|
@@ -80,87 +77,52 @@ A client that supports progressive disclosure can use names and descriptions to 
 | [`verify-done`](skills/verify-done/SKILL.md) | Verify the timezone fix against the original failure. Include test output and anything you could not check. |
 | [`git-hygiene`](skills/git-hygiene/SKILL.md) | Commit only the parser fix and its regression test. Preserve unrelated staged changes. |
 
-They map to phases of one loop. A typical feature may move through recon, TDD, self-review, and verification. A production bug moves from diagnosis to a TDD regression fix and verification. An AI-system change combines `evaluate-ai-changes` for probabilistic quality with `tdd-loop` for deterministic adapters. A cleanup pass runs `dead-code-audit` for the report, then `self-review` and `verify-done` once deletions are confirmed and applied. Load only one or two skills per phase, then hand off as the task changes.
+## Evaluating skill behavior
 
----
+The suite contains **36 cases across ten skills**. Each case spells out what the agent should do and what it must avoid.
 
-## Repo layout
+| Cases | Question |
+| --- | --- |
+| [Routing](evals/cases/routing.json) | Should this prompt activate the skill? |
+| [Overlapping requests](evals/cases/collisions.json) | Should the agent debug first or start writing a test? |
+| [Authorization](evals/cases/authorization.json) | Can the agent edit files, commit changes or stop at a report? |
 
-```text
-senior-agent-skills/
-|-- README.md                  you are here
-|-- RUNBOOK.md                 install, trigger, and debug guide
-|-- docs/                      demo and launch materials
-|-- AGENTS.md                  fallback index for skills-aware agents
-|-- CONTRIBUTING.md            contributor workflow
-|-- CODE_OF_CONDUCT.md         community standards
-|-- SECURITY.md                private reporting policy
-|-- CHANGELOG.md               release notes
-|-- install.sh                 symlink/copy installer
-|-- install.ps1                PowerShell symlink/copy installer
-|-- scripts/validate_repo.py   dependency-free repository checks
-|-- evals/                     routing, safety, and forward-test corpus
-|-- .github/
-|   |-- ISSUE_TEMPLATE/        structured bug and feature reports
-|   |-- pull_request_template.md
-|   \-- workflows/validate.yml
-\-- skills/
-    |-- repo-recon/SKILL.md
-    |-- plan-first/SKILL.md
-    |-- tdd-loop/SKILL.md
-    |-- debug-protocol/SKILL.md
-    |-- evaluate-ai-changes/SKILL.md
-    |-- safe-refactor/SKILL.md
-    |-- dead-code-audit/SKILL.md
-    |-- self-review/SKILL.md
-    |-- verify-done/SKILL.md
-    \-- git-hygiene/SKILL.md
+**Recorded coverage** · The [July 2026 trials](evals/results/) produced six scored runs across **3 of 36 cases**. Two more runs were excluded because the agent saw expected answers. The trials predate the current descriptions.
+
+<details>
+<summary><strong>Check the suite, inspect scores or run a fresh evaluation</strong></summary>
+
+Run these commands from the repository root.
+
+```bash
+python3 scripts/validate_repo.py
+python3 -m unittest discover -s tests -v
+python3 scripts/eval_report.py
 ```
 
-Each skill is just a folder with a `SKILL.md`: YAML frontmatter (`name` + `description`) on top, markdown instructions below. The description is the trigger; the body is the playbook. No scripts, no dependencies, nothing to build.
+The validator checks metadata, links, case structure and positive and negative coverage. The report reads saved scores. Neither runs a model.
 
----
+Use `python3 scripts/affected_cases.py HEAD` to list cases affected by local changes. See the [benchmark notes](docs/benchmark.md) to compare recorded campaigns.
+
+For live trials, follow the [evaluation runbook](evals/RUNBOOK.md). Keep the [rubric](evals/rubric.md) and expected answers out of the agent’s session. Record failures as well as successes.
+
+</details>
 
 ## Tuning for your team
 
-- **Triggering feels off?** Edit the `description` in the frontmatter, that's the entire matching mechanism. Make it pushier ("use this whenever...") if a skill undertriggers, narrower if it fires on everything.
-- **House rules?** Add them to the relevant skill body. Your commit convention goes in `git-hygiene`, your test framework quirks in `tdd-loop`. Keep each file well under 500 lines; past that, agents skim.
-- **Per-project overrides:** most harnesses let project-level skills shadow user-level ones with the same name. Vendor a modified copy into `.claude/skills/` (or the equivalent) of the repo that needs it.
+| What you want to change | Where to edit |
+| --- | --- |
+| When the agent picks a skill | Narrow or broaden the `description` in its `SKILL.md` frontmatter. Test a prompt that should activate it and one that shouldn't. |
+| How the agent does the work | Add your test command to [tdd-loop](skills/tdd-loop/SKILL.md) or your commit conventions to [git-hygiene](skills/git-hygiene/SKILL.md). |
+| Rules that apply to every task | Keep shared constraints in your project instructions. Load individual playbooks as the task changes. |
 
----
-
-## Evaluating skill behavior
-
-The **36 evaluation cases** cover all ten skills. They test [when a skill should activate](evals/cases/routing.json), [which skill takes priority](evals/cases/collisions.json) and [when an agent must stop for authorization](evals/cases/authorization.json).
-
-The [July 2026 results](evals/results/) include six scored runs across three distinct cases. Two additional runs were excluded because the agent saw expected answers. These historical scores predate the current skill descriptions. Run `python3 scripts/eval_report.py` to see which cases still lack scores.
-
-Run these checks to validate skill metadata, links, case structure and positive and negative coverage for each skill.
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/validate_repo.py
-```
-
-For a focused list of evaluation cases covering changes since the last commit, run `python3 scripts/affected_cases.py HEAD`. See the [benchmark](docs/benchmark.md) for scope and interpretation.
-
-Those deterministic checks do not execute a model. Use the [evaluation runbook](evals/RUNBOOK.md), cases under `evals/cases/`, and [rubric](evals/rubric.md) for fresh-session forward tests. Retain raw successes and failures, repeat stochastic cases, and treat unrequested mutations or invented evidence as release blockers.
-
----
-
-## Honest limitations
-
-- Harness support for the standard moves fast and paths occasionally shift. If a symlink target here doesn't match your harness version, check its docs for the current skills directory; the SKILL.md files themselves won't need changes.
-- Skills are instructions, not enforcement. An agent can still ignore a playbook under pressure. For hard guarantees on the destructive-git side, pair `git-hygiene` with your harness's permission or hook system.
-- These are deliberately tool-agnostic, which means no harness-specific tricks (subagents, hooks, MCP calls). That's the price of portability, and for methodology skills it's the right trade.
-
----
+**Limits** · A playbook guides the agent. Use tool permissions, sandboxing and branch protections to enforce restrictions on writes and Git operations.
 
 ## Contributing
 
-PRs welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, use the structured issue forms for bugs and feature requests, and report vulnerabilities privately through [SECURITY.md](SECURITY.md).
+Found a prompt that triggered the wrong skill? Include the agent, a minimal prompt and the behavior you expected in a [bug report](https://github.com/adityaarakeri/senior-agent-skills/issues/new/choose). Remove private code and credentials first.
 
-Participation in this project is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
+[Contribution guide](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Private security reports](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ---
 

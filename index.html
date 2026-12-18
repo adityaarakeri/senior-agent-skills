@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="Ten Markdown playbooks for coding agents, with installation guides for six clients and 36 evaluation cases.">
+<meta property="og:image" content="https://raw.githubusercontent.com/adityaarakeri/senior-agent-skills/main/assets/social-preview.png">
+<meta property="og:image:alt" content="Senior Agent Skills">
 <script>
   (function(){
     try{
@@ -466,18 +469,18 @@
       <div class="spec">
         <span><b>10</b> skills</span>
         <span><b>6</b> harnesses</span>
-        <span><b>1</b> shared format</span>
+        <span><b>36</b> eval cases</span>
         <span><b>0</b> dependencies</span>
       </div>
 
       <!-- 1 · INSTALL -->
       <section id="install">
         <div class="sec-head"><span class="sec-n">01</span><h2>Choose your skills</h2></div>
-        <p class="sec-sub">Run the Skills CLI in your project, then choose the skills and agents you want.</p>
+        <p class="sec-sub">With Node.js and npm installed, run the <a href="https://skills.sh/adityaarakeri/senior-agent-skills">Skills CLI</a> from your project. Choose the skills, agent and project scope.</p>
         <pre><code>npx skills add adityaarakeri/senior-agent-skills</code></pre>
-        <p class="sec-sub">Restart your agent and try “Use debug-protocol to reproduce this failure before editing anything.” <a href="docs/demo.mp4">Watch the 30-second example</a>.</p>
+        <p class="sec-sub">If you chose <code>debug-protocol</code>, start a new session and ask “Reproduce the failing test and explain the cause. Leave files unchanged.” <a href="docs/demo.mp4">Watch the 30-second example</a>.</p>
         <h3>Install from a checkout</h3>
-        <p class="sec-sub">For a shared local copy, choose the installer for your system. Check the destination before running it.</p>
+        <p class="sec-sub">The commands below install for your user account. For a shared project, clone once, then run the installer by path from the target project. Existing skill folders are skipped.</p>
 
         <div class="os-switch" role="tablist" aria-label="Operating system">
           <button class="os-btn" type="button" role="tab" aria-selected="true" data-os="mac">macOS</button>
@@ -492,15 +495,15 @@ bash install.sh</code></pre>
           <div class="modes">
             <div>
               <p class="cmd">bash install.sh</p>
-              <p class="desc">User-level symlinks into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
+              <p class="desc">Links your personal skill folders to this checkout. Keep the checkout in place.</p>
             </div>
             <div>
               <p class="cmd">bash install.sh <b>--copy</b></p>
-              <p class="desc">Independent copies instead of symlinks, for when you want each harness to drift on its own.</p>
+              <p class="desc">Copies the files once. Later edits to this checkout stay local.</p>
             </div>
             <div>
-              <p class="cmd">bash install.sh <b>--project</b></p>
-              <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
+              <p class="cmd">bash install.sh <b>--project --copy</b></p>
+              <p class="desc">Copies skills into the current project. Review the files before committing them for teammates.</p>
             </div>
           </div>
         </div>
@@ -512,15 +515,15 @@ bash install.sh</code></pre>
           <div class="modes">
             <div>
               <p class="cmd">bash install.sh</p>
-              <p class="desc">User-level symlinks into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
+              <p class="desc">Links your personal skill folders to this checkout. Keep the checkout in place.</p>
             </div>
             <div>
               <p class="cmd">bash install.sh <b>--copy</b></p>
-              <p class="desc">Independent copies instead of symlinks, for when you want each harness to drift on its own.</p>
+              <p class="desc">Copies the files once. Later edits to this checkout stay local.</p>
             </div>
             <div>
-              <p class="cmd">bash install.sh <b>--project</b></p>
-              <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
+              <p class="cmd">bash install.sh <b>--project --copy</b></p>
+              <p class="desc">Copies skills into the current project. Review the files before committing them for teammates.</p>
             </div>
           </div>
         </div>
@@ -532,15 +535,15 @@ cd senior-agent-skills
           <div class="modes">
             <div>
               <p class="cmd">.\install.ps1</p>
-              <p class="desc">User-level directory links into the Claude, Codex, Gemini, and agents paths. The recommended default.</p>
+              <p class="desc">Links your personal skill folders to this checkout. Keep the checkout in place.</p>
             </div>
             <div>
-              <p class="cmd">.\install.ps1 <b>--copy</b></p>
-              <p class="desc">Independent copies instead of links, for when you want each harness to drift on its own.</p>
+              <p class="cmd">.\install.ps1 <b>-Copy</b></p>
+              <p class="desc">Copies the files once. Later edits to this checkout stay local.</p>
             </div>
             <div>
-              <p class="cmd">.\install.ps1 <b>--project</b></p>
-              <p class="desc">Installs into the current repo, writing <code>.github/skills</code> for Copilot so the team gets them on clone.</p>
+              <p class="cmd">.\install.ps1 <b>-Project -Copy</b></p>
+              <p class="desc">Copies skills into the current project. Review the files before committing them for teammates.</p>
             </div>
           </div>
           <p class="sec-sub" style="margin-top:.9rem;">Requires PowerShell 5.1+. Run from a PowerShell prompt, not <code>cmd.exe</code>. Uses directory junctions rather than symlinks, so no elevation or Developer Mode is needed.</p>
@@ -550,78 +553,84 @@ cd senior-agent-skills
       <!-- 2 · SKILLS -->
       <section id="skills">
         <div class="sec-head"><span class="sec-n">02</span><h2>The ten skills</h2></div>
-        <p class="sec-sub">Each one names a failure mode agents fall into, then hands the model a playbook to avoid it. They read in the order work actually happens.</p>
-        <p class="loopline"><b>&gt;</b> They form one loop: understand, plan, build, then review, prove, commit, and back around.</p>
+        <p class="sec-sub">Pick the skills that fit the task. Each card pairs a common failure with a practical response.</p>
+        <p class="loopline"><b>&gt;</b> Understand, plan, build, review and verify. Commit only when requested.</p>
 
         <div class="skill" id="s-repo-recon">
           <div class="skill-top"><span class="skill-phase"><b>01</b> · Understand</span><h3 class="skill-name">repo-recon</h3></div>
           <p class="prob"><b>The problem.</b> Dropped into unfamiliar code, an agent guesses the structure, edits the wrong file, and reinvents a helper that already existed.</p>
-          <p class="fix">Forces a mapping pass first: read the manifest, learn the build and test commands, trace one existing flow end to end, and match the house conventions before changing anything.</p>
+          <p class="fix">Maps an unfamiliar module in a read-only pass. It traces one request, locates reusable helpers and checks how to build and test the code.</p>
           <p class="use"><span class="caret">&gt;</span><span>"I'm new to this repo. Map it before we add the webhook handler."</span></p>
         </div>
 
         <div class="skill" id="s-plan-first">
           <div class="skill-top"><span class="skill-phase"><b>02</b> · Plan</span><h3 class="skill-name">plan-first</h3></div>
           <p class="prob"><b>The problem.</b> On a wide or risky change, an agent sprints confidently in the wrong direction for twenty minutes before you get a chance to redirect it.</p>
-          <p class="fix">Produces a one-page plan (goal, non-goals, ordered steps, rollback story) you approve before any code is written. The non-goals section alone kills most scope creep.</p>
+          <p class="fix">Defines scope, risks, checks and rollback steps. It stops for plan-only requests and asks for direction when a decision affects security, data or cost.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Use plan-first for adding rate limiting, then wait for my go-ahead."</span></p>
         </div>
 
         <div class="skill" id="s-tdd-loop">
           <div class="skill-top"><span class="skill-phase"><b>03</b> · Build</span><h3 class="skill-name">tdd-loop</h3></div>
           <p class="prob"><b>The problem.</b> "Looks correct" quietly stands in for "is correct," and the gap ships straight to production.</p>
-          <p class="fix">Strict red, green, refactor, with anti-cheating rules: never weaken an assertion to reach green, never mock the unit under test, never skip a failing test to come back later.</p>
+          <p class="fix">For a known change, writes a failing test, makes the smallest fix and refactors while tests stay green. It preserves assertions and tests the real unit.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Implement the discount rule test-first."</span></p>
         </div>
 
         <div class="skill" id="s-debug-protocol">
           <div class="skill-top"><span class="skill-phase"><b>04</b> · Diagnose</span><h3 class="skill-name">debug-protocol</h3></div>
           <p class="prob"><b>The problem.</b> Guess-and-check editing burns context, patches the symptom, and teaches the agent nothing about the real fault.</p>
-          <p class="fix">Reproduce first, form one falsifiable hypothesis at a time, print what the value actually is, bisect when lost, and fix the root cause rather than the crash site.</p>
+          <p class="fix">Reproduces the failure and tests one hypothesis at a time. A diagnosis-only request ends with evidence. A confirmed bug goes to tdd-loop when a fix is requested.</p>
           <p class="use"><span class="caret">&gt;</span><span>"This is failing in prod: &lt;stack trace&gt;. Use debug-protocol."</span></p>
         </div>
 
         <div class="skill" id="s-evaluate-ai-changes">
           <div class="skill-top"><span class="skill-phase"><b>05</b> · Evaluate</span><h3 class="skill-name">evaluate-ai-changes</h3></div>
           <p class="prob"><b>The problem.</b> Unit tests can prove adapter code works, but one favorable sample cannot prove a new model, prompt, retriever, or tool policy is useful or safe.</p>
-          <p class="fix">Freezes a representative dataset, captures the current baseline, runs repeated quality and safety trials, compares latency and cost, and gates canary rollout with monitoring and rollback.</p>
+          <p class="fix">Compares repeated offline trials against a baseline for quality, safety, latency and cost. Using private data or running a live canary requires explicit authorization.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Evaluate this model and prompt change before rollout."</span></p>
         </div>
 
         <div class="skill" id="s-safe-refactor">
           <div class="skill-top"><span class="skill-phase"><b>06</b> · Restructure</span><h3 class="skill-name">safe-refactor</h3></div>
           <p class="prob"><b>The problem.</b> A refactor that silently changes behavior is the worst kind of bug: invisible in review, because everyone trusts the "no behavior change" promise.</p>
-          <p class="fix">Characterization tests first, structure and behavior changes kept separate, one small mechanical step at a time with the suite run between each. Git history changes remain explicit.</p>
+          <p class="fix">Records current behavior, adds tests where coverage is thin and checks each small move or rename. It pauses if a public contract needs to change.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Extract the auth logic with safe-refactor."</span></p>
         </div>
 
         <div class="skill" id="s-dead-code-audit">
           <div class="skill-top"><span class="skill-phase"><b>07</b> · Audit</span><h3 class="skill-name">dead-code-audit</h3></div>
           <p class="prob"><b>The problem.</b> Repos accumulate unreferenced functions, orphaned files, stale CI, and dependencies nothing imports, and no one has time to hunt them down by hand, or the confidence to delete them.</p>
-          <p class="fix">Sizes the repo to pick a scan strategy, runs language-appropriate dead-code tools, then checks every candidate against reflection, DI, public-API, and test-only traps before assigning a confidence tier. Never deletes without explicit confirmation.</p>
+          <p class="fix">Checks suspected dead code for dynamic callers, public exports and test usage. It ranks findings by confidence and waits for explicit confirmation before deleting anything.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Audit this repo and tell me what's safe to delete."</span></p>
         </div>
 
         <div class="skill" id="s-self-review">
           <div class="skill-top"><span class="skill-phase"><b>08</b> · Review</span><h3 class="skill-name">self-review</h3></div>
           <p class="prob"><b>The problem.</b> The author's context is a blindfold. You see what the code was meant to do, which is exactly not what a reviewer needs to see.</p>
-          <p class="fix">Reads the full diff as a skeptical stranger, walks the unhappy paths, traces changed trust boundaries for injection, authorization, secrets, and data exposure, and strips leftover debug code.</p>
+          <p class="fix">Traces changed inputs, error paths and permissions across the diff. Review-only requests get findings with locations and impact. Authors fix issues within the approved scope.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Run self-review on the whole diff before we commit."</span></p>
         </div>
 
         <div class="skill" id="s-verify-done">
           <div class="skill-top"><span class="skill-phase"><b>09</b> · Prove</span><h3 class="skill-name">verify-done</h3></div>
           <p class="prob"><b>The problem.</b> "Should work" converts your one review pass into a debugging session, and trust erodes fast after the second time it happens.</p>
-          <p class="fix">An evidence gate before anything is called done: it builds, tests pass with real numbers reported, and the actual thing was run once on real input. Evidence or it did not happen.</p>
+          <p class="fix">Runs relevant checks and a safe example, then reports passes, failures and gaps. Verification-only requests stop at the report without repairs.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Use verify-done before you say it's finished."</span></p>
         </div>
 
         <div class="skill" id="s-git-hygiene">
           <div class="skill-top"><span class="skill-phase"><b>10</b> · Commit</span><h3 class="skill-name">git-hygiene</h3></div>
           <p class="prob"><b>The problem.</b> Messy history breaks bisect and blame, and a single unasked-for destructive command torches trust instantly.</p>
-          <p class="fix">Atomic commits with meaningful messages, plus a hard rule that force-push, reset, and clean require an explicit instruction naming the command before they run.</p>
+          <p class="fix">Stages only requested changes and reviews the staged diff before an authorized commit. Destructive actions require confirmation of the exact command and its impact.</p>
           <p class="use"><span class="caret">&gt;</span><span>"Commit this with git-hygiene, root cause in the message."</span></p>
         </div>
+        <details id="evaluations">
+          <summary>How the 36 evaluation cases work<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
+          <p>The <a href="https://github.com/adityaarakeri/senior-agent-skills/tree/main/evals/cases">cases</a> cover all ten skills. They check when a skill should activate, which one takes priority and when the agent should stop for permission.</p>
+          <p>The <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/docs/benchmark.md">July 2026 records</a> contain six scored runs across three distinct cases. Two runs were excluded because the agent saw expected answers. These trials predate the current skill descriptions.</p>
+          <p>Run <code>python3 scripts/eval_report.py</code> from the checkout to summarize saved scores. For new model trials, follow the <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/evals/RUNBOOK.md">evaluation runbook</a>.</p>
+        </details>
       </section>
 
       <!-- 3 · HARNESS -->
@@ -632,7 +641,7 @@ cd senior-agent-skills
         <div class="tabs-scroll">
           <div role="tablist" aria-label="Coding agent harness" id="tablist">
             <button class="tab" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true" data-path="~/.claude/skills/&lt;name&gt;/SKILL.md"><span class="badge">CC</span> Claude Code</button>
-            <button class="tab" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1" data-path="~/.codex/skills/&lt;name&gt;/SKILL.md"><span class="badge">CX</span> Codex CLI</button>
+            <button class="tab" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1" data-path="~/.agents/skills/&lt;name&gt;/SKILL.md"><span class="badge">CX</span> Codex CLI</button>
             <button class="tab" role="tab" id="tab-gemini" aria-controls="panel-gemini" aria-selected="false" tabindex="-1" data-path="~/.gemini/config/skills/&lt;name&gt;/SKILL.md"><span class="badge">AG</span> Antigravity</button>
             <button class="tab" role="tab" id="tab-opencode" aria-controls="panel-opencode" aria-selected="false" tabindex="-1" data-path=".claude/skills/&lt;name&gt;/SKILL.md"><span class="badge">OC</span> OpenCode</button>
             <button class="tab" role="tab" id="tab-copilot" aria-controls="panel-copilot" aria-selected="false" tabindex="-1" data-path=".github/skills/&lt;name&gt;/SKILL.md"><span class="badge">GH</span> Copilot</button>
@@ -644,109 +653,109 @@ cd senior-agent-skills
         <p class="statusline"><span class="caret">&gt;</span> <span class="lbl">reads from</span> <span class="val" id="path-value">~/.claude/skills/&lt;name&gt;/SKILL.md</span></p>
 
         <div class="panel active" id="panel-claude" role="tabpanel" aria-labelledby="tab-claude">
-          <div class="row"><h3>Install</h3><p>Personal in <code>~/.claude/skills/</code>, or per-repo in <code>.claude/skills/</code>. A project skill shadows a personal one of the same name, so one repo can carry stricter rules.</p></div>
-          <div class="row"><h3>Trigger</h3><p>Describe the task and the matching skill loads on its own, or name it directly to be sure: "use the plan-first skill, then implement it."</p></div>
-          <div class="row"><h3>Verify</h3><p class="muted">Ask "which skills do you currently have available?" and confirm all ten are listed. Restart the session after any edit.</p></div>
+          <div class="row"><h3>Install</h3><p>Use <code>~/.claude/skills/</code> for personal skills or <code>.claude/skills/</code> for project skills. Give different versions distinct names to avoid ambiguity.</p></div>
+          <div class="row"><h3>Trigger</h3><p>Try <code>/plan-first outline the migration</code> or describe the task for automatic matching.</p></div>
+          <div class="row"><h3>Verify</h3><p class="muted">Type <code>/</code> and look for the installed skill. Check its location if the command is missing.</p></div>
         </div>
         <div class="panel" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" hidden>
-          <div class="row"><h3>Install</h3><p>Installer targets <code>~/.codex/skills/</code>. Codex also reads <code>.agents/skills/</code> in a repo and <code>~/.agents/skills/</code> for a personal library.</p></div>
+          <div class="row"><h3>Install</h3><p>Use <code>~/.agents/skills/</code> for personal skills or <code>.agents/skills/</code> in your repository.</p></div>
           <div class="row"><h3>Trigger</h3><p>Type <code>$</code> plus the name for an explicit call, <code>$debug-protocol this test is flaky</code>, or let it match on the description. Browse everything with <code>/skills</code>.</p></div>
-          <div class="row"><h3>Verify</h3><p class="muted">Run <code>/skills</code> in the CLI. Disable one without uninstalling via an <code>[[skills.config]]</code> block in <code>~/.codex/config.toml</code>, then restart.</p></div>
+          <div class="row"><h3>Verify</h3><p class="muted">Browse <code>/skills</code> for the installed names. Restart Codex if a recent change is missing.</p></div>
         </div>
         <div class="panel" id="panel-gemini" role="tabpanel" aria-labelledby="tab-gemini" hidden>
-          <div class="row"><h3>Install</h3><p>Replaced Gemini CLI, which stopped serving consumer tiers on June 18, 2026 (enterprise Code Assist keeps legacy access). Global skills: <code>~/.gemini/config/skills/</code>, still under <code>~/.gemini</code>. Project scope: <code>.agents/skills/</code>, which <code>--project</code> already writes.</p></div>
-          <div class="row"><h3>Trigger</h3><p>Same description matching; Antigravity kept Agent Skills through the transition, so the files carry over unchanged. A permission prompt appears when a skill activates. Approve it; that is expected, not an error.</p></div>
-          <div class="row"><h3>Verify</h3><p class="muted">Run <code>/skills</code> in Antigravity CLI, or ask "what skills are available?" in the desktop app. Migration docs live at antigravity.google/docs/gcli-migration.</p></div>
+          <div class="row"><h3>Install</h3><p>Use <code>~/.gemini/config/skills/</code> globally or <code>.agents/skills/</code> in your project.</p></div>
+          <div class="row"><h3>Trigger</h3><p>In the interactive Antigravity CLI (<code>agy</code>), invoke a skill as a slash command. Try <code>/repo-recon map the test suite</code>.</p></div>
+          <div class="row"><h3>Verify</h3><p class="muted">After adding or editing skills, run <code>/skills reload</code> and check the summary. You can also start a new conversation.</p></div>
         </div>
         <div class="panel" id="panel-opencode" role="tabpanel" aria-labelledby="tab-opencode" hidden>
-          <div class="row"><h3>Install</h3><p>No directory of its own needed. OpenCode natively searches the <code>.claude/skills</code> and <code>.agents/skills</code> paths (project and global), so the default install covers it twice.</p></div>
-          <div class="row"><h3>Trigger</h3><p>Loads through the native skill tool: the agent sees names and descriptions and pulls the full body only on a match. Describe the task or name the skill.</p></div>
-          <div class="row"><h3>Verify</h3><p class="muted">Discovery is cached at startup, so restart OpenCode after editing a skill. Per-agent permissions support wildcards like <code>internal-*</code>.</p></div>
+          <div class="row"><h3>Install</h3><p>OpenCode can discover skills in <code>.agents/skills/</code> or <code>.claude/skills/</code> in your project.</p></div>
+          <div class="row"><h3>Trigger</h3><p>Ask OpenCode to use <code>debug-protocol</code> to diagnose a failing test. The skill tool loads the instructions on demand.</p></div>
+          <div class="row"><h3>Verify</h3><p class="muted">Check that the active agent can access the skill tool. Restart OpenCode if changes are missing.</p></div>
         </div>
         <div class="panel" id="panel-copilot" role="tabpanel" aria-labelledby="tab-copilot" hidden>
-          <div class="row"><h3>Install</h3><p>Repo-scoped. Canonical path is <code>.github/skills/</code>, committed so the team gets it on clone. Run <code>bash install.sh --project</code> from the repo root. Copilot also auto-reads a repo's <code>.claude/skills/</code>.</p></div>
-          <div class="row"><h3>Trigger</h3><p>Description matching at session startup, across the coding agent, Copilot CLI, and VS Code agent mode. The most specific description wins when several could apply.</p></div>
-          <div class="row"><h3>Verify</h3><p class="muted">Type <code>/skills</code> in the VS Code Chat panel. Copilot reads only <code>name</code> and <code>description</code> from frontmatter, which this pack respects.</p></div>
+          <div class="row"><h3>Install</h3><p>For a team, place the skill in <code>.github/skills/</code> in the project. For personal use across repositories, use <code>~/.copilot/skills/</code>.</p></div>
+          <div class="row"><h3>Trigger</h3><p>Describe the task or ask Copilot to use <code>self-review</code> to inspect the current diff.</p></div>
+          <div class="row"><h3>Verify</h3><p class="muted">Start a fresh chat and check which skill Copilot used. If it missed the skill, verify the folder and the description in <code>SKILL.md</code>.</p></div>
         </div>
         <div class="panel" id="panel-cursor" role="tabpanel" aria-labelledby="tab-cursor" hidden>
           <div class="row"><h3>Install</h3><p>Project skills live in <code>.cursor/skills/</code> or the shared <code>.agents/skills/</code> path. The installer also targets <code>~/.cursor/skills/</code> for Cursor builds with personal-skill support.</p></div>
-          <div class="row"><h3>Trigger</h3><p>Cursor discovers skills from their descriptions and loads the full instructions when the task matches. Name a skill directly when you want to force an explicit workflow.</p></div>
-          <div class="row"><h3>Verify</h3><p class="muted">Start a fresh agent session after installation, then ask which skills are available and confirm all ten appear.</p></div>
+          <div class="row"><h3>Trigger</h3><p>Describe the task or ask Cursor to use <code>tdd-loop</code> for a test-first change.</p></div>
+          <div class="row"><h3>Verify</h3><p class="muted">Start a new session and check for the skills you selected during installation.</p></div>
         </div>
       </section>
 
       <!-- 4 · MODEL -->
       <section id="model">
         <div class="sec-head"><span class="sec-n">04</span><h2>Preferred model and effort</h2></div>
-        <p class="sec-sub">A common question: do the skills pick the model? They do not, on purpose. Here is how the layers divide, and what to set for the best results.</p>
+        <p class="sec-sub">Choose a starting effort for each task, then check the result against the evidence you need.</p>
 
         <div class="principle">
-          <p><b>The harness owns model and effort. The skill inherits it.</b> No SKILL.md names a model or sets a reasoning budget, so the same file runs identically on all six harnesses. A skill is instructions handed to whatever engine is already running, the way a recipe cannot choose your oven. Set model and effort once at the harness level and every skill picks it up.</p>
+          <p><b>Set the model and effort in your coding tool.</b> These ten playbooks leave both settings open. Results can vary with the model, available tools and permissions.</p>
         </div>
 
-        <p class="sec-sub" style="margin-bottom:1rem;">That said, the skills split cleanly into two kinds of work, and matching effort to the kind is where quality comes from.</p>
+        <p class="sec-sub" style="margin-bottom:1rem;">Adjust these starting points for the complexity and risk of the change.</p>
 
         <div class="split">
           <div>
             <p class="lvl">Higher reasoning</p>
             <h4>Thinking-heavy skills</h4>
-            <ul><li>plan-first</li><li>debug-protocol</li><li>safe-refactor</li></ul>
-            <p class="why">Design decisions, hypothesis chains, and blast-radius analysis reward a stronger model and a raised thinking budget. Give these the headroom.</p>
+            <ul><li>plan-first</li><li>debug-protocol</li><li>safe-refactor</li><li>evaluate-ai-changes</li></ul>
+            <p class="why">Consider extra reasoning when comparing designs, isolating intermittent failures or evaluating ambiguous model outputs.</p>
           </div>
           <div>
             <p class="lvl">Standard reasoning</p>
             <h4>Procedural skills</h4>
-            <ul><li>repo-recon</li><li>tdd-loop</li><li>dead-code-audit</li><li>self-review</li><li>verify-done · git-hygiene</li></ul>
-            <p class="why">These are follow-the-checklist work. A default model at normal effort executes them faithfully, so save the budget for where it moves the needle.</p>
+            <ul><li>repo-recon</li><li>tdd-loop</li><li>dead-code-audit</li><li>self-review</li><li>verify-done</li><li>git-hygiene</li></ul>
+            <p class="why">Start with the default effort for a narrow, well-defined task. Revisit it if the change spans components or the evidence conflicts.</p>
           </div>
         </div>
 
-        <p class="sec-sub" style="margin-bottom:.4rem;">Where each harness sets it:</p>
+        <p class="sec-sub" style="margin-bottom:.4rem;">Model controls vary by client and provider.</p>
         <div class="where">
-          <div class="r"><span class="h">Claude Code</span><p class="d">Model via <code>/model</code> or config; thinking effort is exposed on Opus-class models.</p></div>
-          <div class="r"><span class="h">Codex CLI</span><p class="d">Model plus a reasoning-effort level from minimal to high, set by config or flags.</p></div>
-          <div class="r"><span class="h">Antigravity</span><p class="d">Model selected at the session level; the skill runs on whatever is active.</p></div>
-          <div class="r"><span class="h">OpenCode</span><p class="d">Provider-agnostic. Model set per session or pinned to a named agent, Claude, GPT, or local.</p></div>
-          <div class="r"><span class="h">Copilot</span><p class="d">Session model selection, with auto-routing in newer builds, entirely outside the skill.</p></div>
-          <div class="r"><span class="h">Cursor</span><p class="d">Model selected per agent session; skill instructions run on the active model without choosing one themselves.</p></div>
+          <div class="r"><span class="h">Claude Code</span><p class="d">Use <code>/model</code> and check the effort options available for your model.</p></div>
+          <div class="r"><span class="h">Codex CLI</span><p class="d">Set <code>model_reasoning_effort</code> in <code>config.toml</code>. Some models support <code>xhigh</code> for demanding tasks.</p></div>
+          <div class="r"><span class="h">Antigravity</span><p class="d">Check the active model in your session.</p></div>
+          <div class="r"><span class="h">OpenCode</span><p class="d">Check the model configured for your agent or session.</p></div>
+          <div class="r"><span class="h">Copilot</span><p class="d">Check which models your client and organization allow.</p></div>
+          <div class="r"><span class="h">Cursor</span><p class="d">Use the model picker in your agent session.</p></div>
         </div>
-        <p class="sec-sub" style="margin:1.3rem 0 0;">One nuance: some harnesses let a named subagent pin a specific model, and a skill's text can point at such an agent. That is still the harness choosing the model, invoked by name, not the skill reaching down to swap engines. The pack keeps all ten free of that so they stay portable.</p>
+        <p class="sec-sub" style="margin:1.3rem 0 0;">If a task uses a subagent, check its model settings too. Record the model and effort when comparing evaluation runs.</p>
       </section>
 
       <!-- 5 · WORKFLOWS -->
       <section id="workflows">
         <div class="sec-head"><span class="sec-n">05</span><h2>How they chain in practice</h2></div>
-        <p class="sec-sub">On a real task you rarely touch all ten. The skills reference each other where the phases connect, so a natural chain forms on its own.</p>
+        <p class="sec-sub">These examples show which skill to use next and where to stop when a task needs approval.</p>
         <div class="flows">
           <div class="flow">
             <p class="tag">Greenfield feature</p>
             <h4>New code, unfamiliar repo</h4>
-            <ol><li>repo-recon maps the codebase</li><li>plan-first outlines it, you approve</li><li>tdd-loop builds it red then green</li><li>self-review reads the diff</li><li>verify-done proves it is finished</li></ol>
+            <ol><li>repo-recon traces an existing flow</li><li>plan-first flags decisions that need input</li><li>tdd-loop tests and builds the feature</li><li>self-review checks the diff</li><li>verify-done reports results and gaps</li></ol>
           </div>
           <div class="flow">
             <p class="tag">Production bug</p>
             <h4>Broken, cause unknown</h4>
-            <ol><li>debug-protocol reproduces and diagnoses</li><li>tdd-loop writes the regression test first</li><li>verify-done confirms with evidence</li><li>git-hygiene commits, root cause in the message</li></ol>
+            <ol><li>debug-protocol isolates the cause</li><li>tdd-loop tests and fixes it if requested</li><li>self-review inspects the fix</li><li>verify-done reruns the reproduction</li><li>git-hygiene commits only on request</li></ol>
           </div>
           <div class="flow">
             <p class="tag">Refactor, thin coverage</p>
             <h4>Restructure without breaking</h4>
-            <ol><li>safe-refactor writes characterization tests</li><li>structure changes in small verified steps</li><li>self-review confirms zero behavior change</li><li>verify-done checks old names return no hits</li></ol>
+            <ol><li>safe-refactor captures current behavior</li><li>move one piece at a time and retest</li><li>self-review checks for contract changes</li><li>verify-done compares results to baseline</li></ol>
           </div>
           <div class="flow">
             <p class="tag">Repo cleanup</p>
             <h4>Bloated codebase, unclear what's safe to cut</h4>
-            <ol><li>dead-code-audit produces a confidence-tiered report</li><li>you confirm which tiers to delete</li><li>self-review reads the deletion diff</li><li>verify-done confirms the build and suite still pass</li></ol>
+            <ol><li>dead-code-audit ranks candidates</li><li>you approve specific removals</li><li>self-review checks the removal diff</li><li>verify-done reruns the build and tests</li></ol>
           </div>
           <div class="flow">
             <p class="tag">AI-system change</p>
             <h4>Prompt, model, RAG, or tools</h4>
-            <ol><li>evaluate-ai-changes freezes the baseline and dataset</li><li>tdd-loop covers deterministic adapters</li><li>repeated trials expose quality and safety regressions</li><li>verify-done gates the assembled rollout</li></ol>
+            <ol><li>evaluate-ai-changes sets an offline baseline</li><li>tdd-loop tests adapter changes</li><li>compare repeated trials for regressions</li><li>self-review checks the diff</li><li>verify-done reports gaps before rollout</li></ol>
           </div>
           <div class="flow">
             <p class="tag">Unattended run</p>
             <h4>CI or full-auto</h4>
-            <ol><li>name skills explicitly in the command</li><li>implicit matching is weaker on terse prompts</li><li>always include verify-done</li><li>the run reports evidence, not a guess</li></ol>
+            <ol><li>name the task, skills and allowed actions</li><li>stop at decisions that require approval</li><li>self-review checks implementation changes</li><li>verify-done reports results and gaps</li></ol>
           </div>
         </div>
       </section>
@@ -754,15 +763,15 @@ cd senior-agent-skills
       <!-- 6 · TROUBLESHOOTING -->
       <section id="trouble">
         <div class="sec-head"><span class="sec-n">06</span><h2>When something misfires</h2></div>
-        <p class="sec-sub">The fix is almost always in the <code>description</code> frontmatter, not the skill's body. Descriptions are the entire matching mechanism.</p>
+        <p class="sec-sub">First check whether the agent can see the skill. Then check when it chooses to use it.</p>
 
         <details>
           <summary>Skill never appears in the available list<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
-          <p>Discovery failed. Check, in order: the file sits at the exact path the harness scans, the folder name matches the <code>name</code> in frontmatter, the first line is exactly <code>---</code> with valid YAML under it, and you restarted the session. OpenCode and Codex both need a restart after changes.</p>
+          <p>Check the skill directory for your client. Each folder should contain a <code>SKILL.md</code> with valid YAML frontmatter, a matching <code>name</code> and a <code>description</code>. Reload skills or start a fresh session.</p>
         </details>
         <details>
           <summary>Skill appears but never activates on its own<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
-          <p>The description is not matching your phrasing. Name the skill explicitly for an immediate fix, or edit the <code>description</code> to include the phrases you actually use, then restart. The body has no effect on triggering.</p>
+          <p>Try naming the skill directly. If that works, compare your prompt with the <code>description</code> and check whether your client allows automatic activation.</p>
         </details>
         <details>
           <summary>Skill activates for the wrong tasks<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
@@ -770,15 +779,15 @@ cd senior-agent-skills
         </details>
         <details>
           <summary>Edited a skill and nothing changed<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
-          <p>You are mid-session and the harness cached the old version at startup. Restart. This bites hardest in OpenCode and Codex, which cache aggressively.</p>
+          <p>Check which copy your agent loaded. Copy installations and existing folders skipped by the installer may still contain an older version. Compare the files, preserve local edits and reload the skill.</p>
         </details>
         <details>
-          <summary>Antigravity keeps prompting, or Gemini CLI went dead<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
-          <p>The prompt is not a bug: Antigravity asks permission when a skill activates, same as Gemini CLI did. Approve and continue. A dead <code>gemini</code> command after June 18, 2026 is the deprecation, not a skills problem: consumer tiers moved to Antigravity CLI, and your SKILL.md files carry over unchanged once placed in <code>~/.gemini/config/skills/</code>.</p>
+          <summary>Antigravity CLI (agy) misses a skill or asks for permission<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
+          <p>In <code>agy</code>, run <code>/skills reload</code> and try <code>/self-review</code> if installed. Check the <a href="https://antigravity.google/docs/skills/">skill locations</a> if it is missing. Review each permission request against your intended task before approving.</p>
         </details>
         <details>
-          <summary>Copilot's /skills list is empty<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
-          <p>Copilot is repo-scoped. Run the installer with <code>--project</code> from inside the repo so skills land in <code>.github/skills</code>. If the extension predates the January 2026 stable rollout, update VS Code and the Copilot extension, then check again.</p>
+          <summary>Copilot cannot find a skill in VS Code<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
+          <p>Check <code>.github/skills/</code> for a project install or <code>~/.copilot/skills/</code> for a personal one. Type <code>/</code> in Chat and look for the skill name. See the <a href="https://code.visualstudio.com/docs/agents/reference/agent-skills-reference">VS Code skills reference</a>.</p>
         </details>
         <details>
           <summary>A destructive git command ran without asking<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></summary>
